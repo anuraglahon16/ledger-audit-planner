@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QA check: traceability of the pack.            TODO (YOU) #12
+"""QA check: traceability of the pack.
 
 The other three QA checks are provided. This one is yours, because it is the
 check that holds the whole harness together: it proves that nothing in the
@@ -85,7 +85,7 @@ def load():
     }
 
 
-# TODO (YOU) #12 ---------------------------------------------------------------
+# Implementation (#12) ----------------------------------------------------------
 # Each function appends one plain-English string per problem to `fails` and
 # returns the counts main() prints. Hints, in order of how much they give away:
 #   1. The docstring at the top of this file is the specification.

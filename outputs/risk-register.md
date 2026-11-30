@@ -291,7 +291,7 @@ Read from `outputs/auditor-comments.md` dated 2026-11-30. Undecided risks are no
 |---|---|---|---|
 | R-01 | approve | Investigate potential systematic threshold avoidance. | kept as rated |
 | R-02 | approve | High risk of circumventing competitive procurement requirements. | kept as rated |
-| R-03 | amend | Change focus to include high-value agency-staff suppliers with no matching contract notice because approximately £1.28 million across 14 payments warrants investigation. Add a separate agency-staff sample while retaining the existing general procurement sample. Verify valid contracts, framework agreements and applicable approvals before concluding non-compliance. Retain likelihood 3 and impact 4. | amended |
+| R-03 | amend | Change focus to include high-value agency-staff suppliers with no matching contract notice because the material value of these payments warrants investigation. Add a separate agency-staff sample while retaining the existing general procurement sample. Verify valid contracts, framework agreements and applicable approvals before concluding non-compliance. Retain likelihood 3 and impact 4. | amended |
 | R-04 | approve | Verify contract extensions and renewal arrangements. | kept as rated |
 | R-05 | approve | Investigate approved contract variations and potential overspending. | kept as rated |
 | R-06 | approve | Retain impact 4 because repeated payments may represent legitimate recurring charges rather than actual financial losses. | kept as rated |

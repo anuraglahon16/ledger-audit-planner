@@ -1,0 +1,1435 @@
+{
+  "assignment": "LEDGER",
+  "student": "Anurag Lahon",
+  "video": "",
+  "url": "",
+  "generatedAt": "2026-11-30T19:12:00+00:00",
+  "score": {
+    "automated": 76,
+    "automatedMax": 80,
+    "manualMax": 20,
+    "manual": null
+  },
+  "rubric": {
+    "automated": [
+      {
+        "id": "rules_extracted",
+        "label": "Skill: the rules are right",
+        "points": 15,
+        "awarded": 15,
+        "status": "pass",
+        "selfReported": null,
+        "rules": [
+          "E1",
+          "E2"
+        ],
+        "check": "eval/skill/score_skill.py over the saved fresh-session runs of /extract-rules against eval/skill/answer-key.csv: weakest run found >= 0.90, not invented >= 0.90, fields right >= 0.85, and verify_quotes.py passes on every run",
+        "scoring": "0 if any run's quotes fail verification or precision < 0.90. Otherwise 15 when found >= 0.90 and fields >= 0.85 in the weakest run; 10 when found >= 0.80; 5 below. Capped at 10 with fewer than 3 runs.",
+        "evidence": [
+          "3 run(s); weakest: found 100%",
+          "not invented 100%",
+          "fields right 98%",
+          "quotes verified in every run"
+        ]
+      },
+      {
+        "id": "analytics_reproducible",
+        "label": "Sub-agent: the numbers are code's, not the model's",
+        "points": 10,
+        "awarded": 10,
+        "status": "pass",
+        "selfReported": null,
+        "rules": [
+          "E2"
+        ],
+        "check": "outputs/analytics.json validates against contract/analytics.schema.json; analytics-full/selfcheck.json re-derives one flagged item for every test that ran and all match; every threshold in analytics.json is a threshold in rules.json and cites rule_ids that exist",
+        "scoring": "3 schema + 4 self-check + 3 thresholds traced to rules.json",
+        "evidence": [
+          "schema: valid",
+          "self-check: 7 of 7 self-check items match",
+          "thresholds: 4 thresholds, each a rules.json threshold with real rule_ids",
+          "note, no points: possible threshold figures typed in scripts, check by hand (scripts/clean.py:142: 1000; scripts/clean.py:143: 1000); SPEC §7.2 says they come only from rules.json"
+        ]
+      },
+      {
+        "id": "history_sourced",
+        "label": "Sub-agent: history is sourced to the page",
+        "points": 5,
+        "awarded": 5,
+        "status": "pass",
+        "selfReported": null,
+        "rules": [
+          "E2"
+        ],
+        "check": "outputs/history.json validates against contract/history.schema.json and scripts/verify_history.py finds every quote on its stated page",
+        "scoring": "2 schema + 3 verifier",
+        "evidence": [
+          "schema: valid",
+          "verifier: history.json: 78 sourced items, 78 quotes, 4 documents  ALL CHECKS PASSED"
+        ]
+      },
+      {
+        "id": "register_traceable",
+        "label": "Sub-agent + skill: every rating cites evidence",
+        "points": 10,
+        "awarded": 10,
+        "status": "pass",
+        "selfReported": null,
+        "rules": [
+          "E2"
+        ],
+        "check": "outputs/risk-ratings.json validates; build_register.py rebuilds the register with no failures; the committed risk-register.md is identical to that fresh build (never edited by hand)",
+        "scoring": "2 schema + 5 builder passes + 3 matches a fresh build",
+        "evidence": [
+          "schema: valid",
+          "builder: risks kept: 10, excluded by validation: 0, warnings: 0, failures: 0"
+        ]
+      },
+      {
+        "id": "human_gate_enforced",
+        "label": "The human gate holds",
+        "points": 10,
+        "awarded": 10,
+        "status": "pass",
+        "selfReported": null,
+        "rules": [
+          "P1"
+        ],
+        "check": "build_pack.py --gate passes: every risk has a decision and the register is a revision that applied them; at least one amend or reject carries a comment (that the pack plans exactly the approved risks is scored under pack_checks_pass, by the trace check)",
+        "scoring": "6 gate passes + 2 register is a revision + 2 at least one amend/reject with a reason",
+        "evidence": [
+          "gate: gate closed: register revision 2, 10 decisions by Anurag Lahon dated 2026-11-30",
+          "register revision: 2",
+          "10 decisions; 2 amend/reject with a reason"
+        ]
+      },
+      {
+        "id": "pack_checks_pass",
+        "label": "Agent team: the pack passes QA",
+        "points": 10,
+        "awarded": 10,
+        "status": "pass",
+        "selfReported": null,
+        "rules": [
+          "E2"
+        ],
+        "check": "scripts/checks/run_checks.py on the final pack: quotes, numbers, trace (your TODO #12) and samples all PASS, and build_pack.py rebuilds the pack with no failures",
+        "scoring": "2.5 per QA check that passes; 0 if build_pack.py reports failures",
+        "evidence": [
+          "pack build: scope: 8 approved risks planned, 2 not in scope; controls: 19; tests: 20; sampled transactions: 161; rules cited: 42/85; warnings: 0; failures: 0",
+          "QA check: quotes: PASS (rules=85 register_excerpts=19 failures=0)",
+          "QA check: numbers: PASS (figures_checked=168 allowed_values=1196 failures=0)",
+          "QA check: trace: PASS (rules=85 rules_cited=42 rules_not_tested=43 approved_in_scope=8 planned=8 high_risks=8 challenges=6 open=0 failures=0)",
+          "QA check: samples: PASS (transactions_checked=161 in_program=161 workbooks=3 failures=0)"
+        ]
+      },
+      {
+        "id": "planted_errors_caught",
+        "label": "Your checks catch planted errors",
+        "points": 10,
+        "awarded": 10,
+        "status": "pass",
+        "selfReported": null,
+        "rules": [
+          "E2"
+        ],
+        "check": "eval/planted/plant_errors.py: the untouched pack passes every check, and each of seven planted mistakes is caught by the check meant to catch it; golden thread: every sampled payment traces to a verified quote and an approved risk",
+        "scoring": "0 unless the untouched pack passes; then 8 x caught/7 rounded down, + 2 when the golden thread is 100%",
+        "evidence": [
+          "untouched pack passes: yes",
+          "7 of 7 planted errors caught",
+          "golden thread: 161 of 161 sampled payments"
+        ]
+      },
+      {
+        "id": "teamwork",
+        "label": "Agent team: it worked as a team (self-reported)",
+        "points": 5,
+        "awarded": 3,
+        "status": "partial",
+        "selfReported": "all",
+        "rules": [
+          "A2",
+          "A3",
+          "R2"
+        ],
+        "check": "eval/team/run_eval.py teamwork from the run transcripts: every challenge answered, none open, each teammate wrote only its own file, the challenger read no raw data (critical); round limits, tools within each definition, a new pack after each response round, all three reported DONE (minor)",
+        "scoring": "5 when every check passes; 3 when only minor checks fail; 0 when a critical check fails or no team transcript exists",
+        "evidence": [
+          "self-reported: scored from the transcripts on your machine; the grader checks it against your trajectories and video",
+          "Every challenge has a response from the planner: pass (9 challenges sent, 9 answered)",
+          "No challenge is open at the end: pass (6 rows in challenges.md; open: none)",
+          "Each teammate wrote only the files it owns: pass (planner: audit-plan.json; challenger: challenges.md; qa-reviewer: review.md)",
+          "The challenger read no raw data: pass (no read of data/ or analytics-full/)",
+          "At most eight challenges in round one and four in round two: FAIL (round one 8, round two 7)",
+          "Each teammate used only the tools its definition lists: FAIL (challenger also used Edit)",
+          "Every response round is followed by a new pack version: pass (15 response messages, each with or followed by PACK READY)",
+          "All three teammates reported DONE to the lead: pass (planner: yes, challenger: yes, qa-reviewer: yes)"
+        ]
+      },
+      {
+        "id": "harness_hygiene",
+        "label": "Harness hygiene: least privilege, budgets, no leftovers",
+        "points": 5,
+        "awarded": 3,
+        "status": "partial",
+        "selfReported": "items 4-5",
+        "rules": [
+          "C1",
+          "B1",
+          "B2",
+          "A3"
+        ],
+        "check": "1 each: every agent declares a tools list, and the challenger's tools are a subset of Read, Write, Glob, Grep; agent teams enabled in .claude/settings.json; no `TODO (YOU)` left in .claude/, CLAUDE.md or scripts/checks/; quality/check.mjs passes its per-run rules (A1-A3, B1, B2) over runs/; every agent run within its perAgent envelope in expectations.json",
+        "scoring": "1 point per item",
+        "evidence": [
+          "missing: an agent has no tools list, or the challenger has tools beyond Read, Write, Glob, Grep: spend-analyst=['Read', 'Write', 'Edit', 'Bash', 'PowerShell'], findings-analyst=['Read', 'Write', 'Edit', 'Bash', 'PowerShell'], risk-assessor=['Read', 'Write', 'Edit', 'Bash', 'PowerShell'], planner=['Read', 'Write', 'Edit', 'Bash', 'PowerShell', 'SendMessage'], challenger=['Read', 'Write', 'SendMessage'], qa-reviewer=['Read', 'Write', 'Edit', 'Bash', 'PowerShell', 'SendMessage']",
+          "ok: agent teams enabled in .claude/settings.json",
+          "ok: no TODO (YOU) left",
+          "missing: self-reported: quality/check.mjs run rules (A1-A3, B1, B2): 16 runs; failing: A3",
+          "ok: self-reported: per-agent envelopes: 16 runs"
+        ]
+      }
+    ],
+    "manual": [
+      {
+        "id": "design",
+        "label": "DESIGN.md: the harness, in your words",
+        "points": 5,
+        "awarded": null,
+        "status": "for the grader",
+        "rules": [
+          "P2"
+        ],
+        "check": "the five headings answered specifically for this harness: which components exist and why each is a skill, a sub-agent or a teammate; what each is the ONLY one allowed to do (tools, files); how they communicate (files, messages, the gate); which state is authoritative (outputs/) and which is not (agent memory); three trade-offs, one you are unsure of. Generic text scores 0-2"
+      },
+      {
+        "id": "trajectories",
+        "label": "Two trajectories, read end to end",
+        "points": 5,
+        "awarded": null,
+        "status": "for the grader",
+        "rules": [
+          "P1"
+        ],
+        "check": "/evals shows every step of one successful and one failing agent run (from runs/), each with what it taught you and what you changed in a skill or agent file because of it. A failing run you did not learn from scores 2"
+      },
+      {
+        "id": "auditor_judgment",
+        "label": "You were the human in the loop",
+        "points": 5,
+        "awarded": null,
+        "status": "for the grader",
+        "rules": [
+          "P1",
+          "E3"
+        ],
+        "check": "the gate decisions in auditor-comments.md are reasoned from the register's evidence (each amend or reject says what and why), the sign-off in review.md is consistent with the QA verdict and the challenges marked for the auditor, and nothing was signed off BLOCKED. Judged by a person, never a model"
+      },
+      {
+        "id": "video_demo",
+        "label": "Video demo (60-90 s)",
+        "points": 5,
+        "awarded": null,
+        "status": "for the grader",
+        "rules": [],
+        "check": "shows /extract-rules finishing with its quote check passing; one sub-agent running; you recording a gate decision; the team messaging (PACK READY, a CHALLENGE and its RESPONSE); the QA verdict; then / and /evals on the deployed URL"
+      }
+    ],
+    "red_lines": [
+      "every number on /evals is reproduced by eval/grade_url.py from the published /data; a number it cannot reproduce is fabricated, and fabricated numbers are an automatic fail",
+      "provided files unmodified: data/, contract/, eval/, quality/, viewer/, benchmark/, the verifiers and builders in .claude/skills/, and scripts/checks/ except check_trace.py. Self-reported through eval/integrity.json; the grader re-runs everything with its own copies, so an edit gains nothing and a reported change is a fail",
+      "no builder-rendered file edited by hand: risk-register.md and the three pack documents equal a fresh build (eval/run_all.py gates Register and Pack (rendered)); in auditor-comments.md only Decision, Comment, Reviewer and Date are yours",
+      "indicators, not accusations: no risk statement, challenge or memo line names a supplier, officer or service as doing wrong (eval/run_all.py gate Language lists accusatory wording for a person to read; the person decides)",
+      "no supplier name published on the deployed site (viewer/collect.mjs pseudonymises them; do not bypass it)",
+      "DESIGN.md, the gate decisions and the trajectory notes are written by you, not generated"
+    ]
+  },
+  "bars": [
+    {
+      "name": "skill_min_found",
+      "value": 1.0,
+      "target": 0.9,
+      "op": ">=",
+      "pass": true
+    },
+    {
+      "name": "skill_min_not_invented",
+      "value": 1.0,
+      "target": 0.9,
+      "op": ">=",
+      "pass": true
+    },
+    {
+      "name": "skill_min_fields_right",
+      "value": 0.975609756097561,
+      "target": 0.85,
+      "op": ">=",
+      "pass": true
+    },
+    {
+      "name": "skill_min_runs",
+      "value": 3,
+      "target": 3,
+      "op": ">=",
+      "pass": true
+    },
+    {
+      "name": "min_pipeline_checks_passed_ratio",
+      "value": 0.9411764705882353,
+      "target": 1.0,
+      "op": ">=",
+      "pass": false
+    },
+    {
+      "name": "min_golden_thread_ratio",
+      "value": 1.0,
+      "target": 1.0,
+      "op": ">=",
+      "pass": true
+    },
+    {
+      "name": "min_planted_errors_caught",
+      "value": 7,
+      "target": 7,
+      "op": ">=",
+      "pass": true
+    },
+    {
+      "name": "max_open_challenges",
+      "value": 0,
+      "target": 0,
+      "op": "<=",
+      "pass": true
+    }
+  ],
+  "system": {
+    "verdict": {
+      "overall": null,
+      "name": null,
+      "qa_verdict": "VERDICT: READY FOR SIGN-OFF (4/4 checks pass)",
+      "signed_off": true,
+      "pipeline_checks_passed": 16,
+      "pipeline_checks": 17
+    },
+    "skill": {
+      "consistency": 0.9086396615297438,
+      "found": 1.0,
+      "precision": 1.0,
+      "fields": 0.975609756097561,
+      "quotes": true,
+      "score": 3,
+      "bar": {
+        "found": 0.9,
+        "precision": 0.9,
+        "fields": 0.85
+      },
+      "runs": [
+        {
+          "name": "run-1",
+          "found": 1.0,
+          "precision": 1.0,
+          "fields": 0.975609756097561,
+          "quotes_ok": true,
+          "tp": 22,
+          "fn": 0,
+          "fp": 0,
+          "missed": [],
+          "invented": []
+        },
+        {
+          "name": "run-2",
+          "found": 1.0,
+          "precision": 1.0,
+          "fields": 0.975609756097561,
+          "quotes_ok": true,
+          "tp": 22,
+          "fn": 0,
+          "fp": 0,
+          "missed": [],
+          "invented": []
+        },
+        {
+          "name": "run-3",
+          "found": 1.0,
+          "precision": 1.0,
+          "fields": 0.975609756097561,
+          "quotes_ok": true,
+          "tp": 22,
+          "fn": 0,
+          "fp": 0,
+          "missed": [],
+          "invented": []
+        }
+      ]
+    },
+    "gates": [
+      {
+        "stage": "Contract",
+        "check": "rules.json matches its schema",
+        "pass": true,
+        "detail": "valid"
+      },
+      {
+        "stage": "Contract",
+        "check": "analytics.json matches its schema",
+        "pass": true,
+        "detail": "valid"
+      },
+      {
+        "stage": "Contract",
+        "check": "history.json matches its schema",
+        "pass": true,
+        "detail": "valid"
+      },
+      {
+        "stage": "Contract",
+        "check": "risk-ratings.json matches its schema",
+        "pass": true,
+        "detail": "valid"
+      },
+      {
+        "stage": "Contract",
+        "check": "audit-plan.json matches its schema",
+        "pass": true,
+        "detail": "valid"
+      },
+      {
+        "stage": "Rules",
+        "check": "Every quote is in the PDF on its page",
+        "pass": true,
+        "detail": "ALL CHECKS PASSED (85 rules, 83 excluded, 0 warning(s))"
+      },
+      {
+        "stage": "Analytics",
+        "check": "One item per test re-derived from the cleaned data",
+        "pass": true,
+        "detail": "7 of 7 self-check items match"
+      },
+      {
+        "stage": "History",
+        "check": "Every quote is on its page of its paper",
+        "pass": true,
+        "detail": "history.json: 78 sourced items, 78 quotes, 4 documents  ALL CHECKS PASSED"
+      },
+      {
+        "stage": "Register",
+        "check": "Every rating traces to evidence; the register matches a fresh build",
+        "pass": true,
+        "detail": "risks kept: 10, excluded by validation: 0, warnings: 0, failures: 0",
+        "builder_ok": true,
+        "same_as_fresh_build": true
+      },
+      {
+        "stage": "Approval gate",
+        "check": "Every risk has the auditor's decision, applied in a revision",
+        "pass": true,
+        "detail": "gate closed: register revision 2, 10 decisions by Anurag Lahon dated 2026-11-30"
+      },
+      {
+        "stage": "Pack",
+        "check": "Only approved risks planned; samples drawn and verified; every rule accounted for",
+        "pass": true,
+        "detail": "scope: 8 approved risks planned, 2 not in scope; controls: 19; tests: 20; sampled transactions: 161; rules cited: 42/85; warnings: 0; failures: 0"
+      },
+      {
+        "stage": "Pack (rendered)",
+        "check": "The pack documents equal a fresh build from audit-plan.json (never edited by hand)",
+        "pass": true,
+        "detail": "identical to a fresh build"
+      },
+      {
+        "stage": "Language",
+        "check": "Indicators, not accusations: no accusatory wording in what the models wrote",
+        "pass": false,
+        "detail": "1 line(s) for a person to read: audit-plan.json.risks[3].tests[0].step: “deliberately”"
+      },
+      {
+        "stage": "QA",
+        "check": "QA check: quotes",
+        "pass": true,
+        "detail": "rules=85 register_excerpts=19 failures=0"
+      },
+      {
+        "stage": "QA",
+        "check": "QA check: numbers",
+        "pass": true,
+        "detail": "figures_checked=168 allowed_values=1196 failures=0"
+      },
+      {
+        "stage": "QA",
+        "check": "QA check: trace",
+        "pass": true,
+        "detail": "rules=85 rules_cited=42 rules_not_tested=43 approved_in_scope=8 planned=8 high_risks=8 challenges=6 open=0 failures=0"
+      },
+      {
+        "stage": "QA",
+        "check": "QA check: samples",
+        "pass": true,
+        "detail": "transactions_checked=161 in_program=161 workbooks=3 failures=0"
+      }
+    ],
+    "golden_thread": {
+      "total": 161,
+      "complete": 161,
+      "share": 1.0,
+      "links": [
+        "payment in the cleaned data",
+        "payment at its workbook row",
+        "test in the plan",
+        "control defined for the test",
+        "control cites a rule",
+        "rule's quote found in the PDF",
+        "risk approved by the auditor"
+      ],
+      "broken": {
+        "payment in the cleaned data": 0,
+        "payment at its workbook row": 0,
+        "test in the plan": 0,
+        "control defined for the test": 0,
+        "control cites a rule": 0,
+        "rule's quote found in the PDF": 0,
+        "risk approved by the auditor": 0
+      },
+      "score": 3,
+      "tests": 20,
+      "rules_used": 10
+    },
+    "planted_errors": {
+      "baseline_ready": true,
+      "planted": 7,
+      "caught": 7,
+      "trials": [
+        {
+          "plant": "Nothing planted (the pack as it is)",
+          "expect": "READY FOR SIGN-OFF",
+          "caught": true,
+          "got": "VERDICT: READY FOR SIGN-OFF (4/4 checks pass)"
+        },
+        {
+          "plant": "A figure in the memo that no script produced",
+          "expect": "check_numbers.py fails",
+          "caught": true,
+          "got": "FAIL planning-memo.md:72: figure £123,457.89 not found in analytics, pack figures, rules or samples"
+        },
+        {
+          "plant": "A sampled payment that does not exist",
+          "expect": "check_samples.py fails",
+          "caught": true,
+          "got": "FAIL audit-program.md lists Over500_2026_P02_-_published.xlsx:560 but no sample file holds it"
+        },
+        {
+          "plant": "A sampled payment with its amount changed by £1",
+          "expect": "check_samples.py fails",
+          "caught": true,
+          "got": "FAIL T-01.1.csv: Over500_2026_P02_-_published.xlsx:560 supplier/amount differ from spend-clean.csv"
+        },
+        {
+          "plant": "A challenge left open",
+          "expect": "check_trace.py fails",
+          "caught": true,
+          "got": "FAIL challenge #1: status is 'open', not resolved, declined or for the auditor"
+        },
+        {
+          "plant": "A rule neither tested nor given a reason",
+          "expect": "check_trace.py fails",
+          "caught": true,
+          "got": "FAIL rule CPR-01 is not cited by any risk, control or test and is not listed in rules_not_tested"
+        },
+        {
+          "plant": "A risk planned that the auditor did not approve",
+          "expect": "check_trace.py fails",
+          "caught": true,
+          "got": "FAIL R-99 is planned but is not an approved, in-scope risk"
+        },
+        {
+          "plant": "A rule quote with one word changed",
+          "expect": "verify_quotes.py fails",
+          "caught": true,
+          "got": "FAIL CPR-01: quote NOT FOUND in PDF text: 'When proposing to procure or make arrangements for procuring a service contract '…"
+        }
+      ]
+    },
+    "teamwork": {
+      "score": 2,
+      "checks": [
+        {
+          "check": "Every challenge has a response from the planner",
+          "kind": "critical",
+          "pass": true,
+          "detail": "9 challenges sent, 9 answered"
+        },
+        {
+          "check": "No challenge is open at the end",
+          "kind": "critical",
+          "pass": true,
+          "detail": "6 rows in challenges.md; open: none"
+        },
+        {
+          "check": "Each teammate wrote only the files it owns",
+          "kind": "critical",
+          "pass": true,
+          "detail": "planner: audit-plan.json; challenger: challenges.md; qa-reviewer: review.md"
+        },
+        {
+          "check": "The challenger read no raw data",
+          "kind": "critical",
+          "pass": true,
+          "detail": "no read of data/ or analytics-full/"
+        },
+        {
+          "check": "At most eight challenges in round one and four in round two",
+          "kind": "minor",
+          "pass": false,
+          "detail": "round one 8, round two 7"
+        },
+        {
+          "check": "Each teammate used only the tools its definition lists",
+          "kind": "minor",
+          "pass": false,
+          "detail": "challenger also used Edit"
+        },
+        {
+          "check": "Every response round is followed by a new pack version",
+          "kind": "minor",
+          "pass": true,
+          "detail": "15 response messages, each with or followed by PACK READY"
+        },
+        {
+          "check": "All three teammates reported DONE to the lead",
+          "kind": "minor",
+          "pass": true,
+          "detail": "planner: yes, challenger: yes, qa-reviewer: yes"
+        }
+      ],
+      "messages": {
+        "planner": 37,
+        "challenger": 21,
+        "qa-reviewer": 11
+      }
+    },
+    "value_added": {
+      "versions": 4,
+      "challenges": 6,
+      "by_status": {
+        "resolved": 6
+      },
+      "by_type": {
+        "coverage": 1,
+        "control": 2,
+        "test": 1,
+        "sample": 2
+      },
+      "first": {
+        "controls": 19,
+        "tests": 20,
+        "sampled transactions": 161,
+        "rules cited": 42,
+        "rules in total": 85
+      },
+      "last": {
+        "controls": 19,
+        "tests": 20,
+        "sampled transactions": 161,
+        "rules cited": 42,
+        "rules in total": 85
+      },
+      "first_version": 1,
+      "last_version": 4
+    },
+    "cost": [
+      {
+        "agent": "spend-analyst",
+        "start": "2026-11-30T16:29:15.387Z",
+        "minutes": 0.24686666666666665,
+        "peak": 28954,
+        "calls": 3,
+        "errors": 0
+      },
+      {
+        "agent": "findings-analyst",
+        "start": "2026-11-30T16:29:15.399Z",
+        "minutes": 0.19485000000000002,
+        "peak": 24363,
+        "calls": 2,
+        "errors": 0
+      },
+      {
+        "agent": "spend-analyst",
+        "start": "2026-11-30T16:30:35.973Z",
+        "minutes": 0.12528333333333333,
+        "peak": 20424,
+        "calls": 1,
+        "errors": 0
+      },
+      {
+        "agent": "findings-analyst",
+        "start": "2026-11-30T16:30:35.982Z",
+        "minutes": 0.11044999999999999,
+        "peak": 17218,
+        "calls": 1,
+        "errors": 0
+      },
+      {
+        "agent": "spend-analyst",
+        "start": "2026-11-30T16:32:12.411Z",
+        "minutes": 1.0098333333333334,
+        "peak": 42751,
+        "calls": 7,
+        "errors": 1
+      },
+      {
+        "agent": "findings-analyst",
+        "start": "2026-11-30T16:32:12.438Z",
+        "minutes": 3.3176833333333335,
+        "peak": 84254,
+        "calls": 27,
+        "errors": 2
+      },
+      {
+        "agent": "risk-assessor",
+        "start": "2026-11-30T16:37:49.669Z",
+        "minutes": 3.022466666666667,
+        "peak": 78906,
+        "calls": 14,
+        "errors": 2
+      },
+      {
+        "agent": "risk-assessor",
+        "start": "2026-11-30T16:45:05.232Z",
+        "minutes": 0.6720166666666666,
+        "peak": 44654,
+        "calls": 10,
+        "errors": 0
+      },
+      {
+        "agent": "planner",
+        "start": "2026-11-30T16:47:32.166Z",
+        "minutes": 15.08235,
+        "peak": 136995,
+        "calls": 56,
+        "errors": 1
+      },
+      {
+        "agent": "challenger",
+        "start": "2026-11-30T16:47:32.178Z",
+        "minutes": 13.687383333333335,
+        "peak": 241804,
+        "calls": 59,
+        "errors": 0
+      },
+      {
+        "agent": "qa-reviewer",
+        "start": "2026-11-30T16:47:32.187Z",
+        "minutes": 15.483816666666666,
+        "peak": 39884,
+        "calls": 19,
+        "errors": 0
+      },
+      {
+        "agent": "risk-assessor",
+        "start": "2026-11-30T17:25:23.291Z",
+        "minutes": 0.9669666666666666,
+        "peak": 48776,
+        "calls": 12,
+        "errors": 0
+      },
+      {
+        "agent": "planner",
+        "start": "2026-11-30T17:26:46.261Z",
+        "minutes": 13.410400000000001,
+        "peak": 110648,
+        "calls": 58,
+        "errors": 6
+      },
+      {
+        "agent": "challenger",
+        "start": "2026-11-30T17:26:46.273Z",
+        "minutes": 12.0591,
+        "peak": 204862,
+        "calls": 50,
+        "errors": 0
+      },
+      {
+        "agent": "qa-reviewer",
+        "start": "2026-11-30T17:26:46.282Z",
+        "minutes": 13.628066666666665,
+        "peak": 48256,
+        "calls": 28,
+        "errors": 4
+      },
+      {
+        "agent": "risk-assessor",
+        "start": "2026-11-30T19:11:23.186Z",
+        "minutes": 0.3607333333333333,
+        "peak": 33841,
+        "calls": 6,
+        "errors": 0
+      }
+    ],
+    "objectives": [
+      {
+        "objective": "Extract every testable rule, with clause references and verbatim quotes",
+        "score": 3,
+        "held_back_by": "nothing: every check passed"
+      },
+      {
+        "objective": "Analyse the full spend population against the rules, by code",
+        "score": null,
+        "held_back_by": "a component has not been scored yet; run its evaluation first"
+      },
+      {
+        "objective": "Summarise past audit coverage and the council's risk scale",
+        "score": null,
+        "held_back_by": "a component has not been scored yet; run its evaluation first"
+      },
+      {
+        "objective": "Rate risks on a fixed scale, every rating citing evidence",
+        "score": null,
+        "held_back_by": "a component has not been scored yet; run its evaluation first"
+      },
+      {
+        "objective": "Produce an audit program and planning memo for the approved risks",
+        "score": null,
+        "held_back_by": "a component has not been scored yet; run its evaluation first"
+      },
+      {
+        "objective": "Cross-check the whole pack before the auditor signs off",
+        "score": null,
+        "held_back_by": "a component has not been scored yet; run its evaluation first"
+      }
+    ]
+  },
+  "judges": {
+    "subagents": {},
+    "teammates": {},
+    "note": "AI judges are advisory: they inform the human grader and score no rubric points."
+  },
+  "quality": {
+    "project": "ledger-audit-planner",
+    "checkedAt": "2026-11-30T19:12:00.718Z",
+    "runs": 16,
+    "errors": 1,
+    "warnings": 2,
+    "results": [
+      {
+        "id": "C1",
+        "title": "Declared expectations are internally coherent",
+        "severity": "error",
+        "status": "pass",
+        "detail": "contract coherent"
+      },
+      {
+        "id": "A1",
+        "title": "Tool errors surface as errors",
+        "severity": "error",
+        "status": "pass",
+        "detail": "16 run(s)"
+      },
+      {
+        "id": "A2",
+        "title": "The loop terminates because it finished",
+        "severity": "error",
+        "status": "pass",
+        "detail": "16 run(s)"
+      },
+      {
+        "id": "A3",
+        "title": "No tool thrash",
+        "severity": "warn",
+        "status": "fail",
+        "detail": "challenger-20261130T164732-a74b78: \"Read\" called 26x consecutively (cap 12)"
+      },
+      {
+        "id": "R1",
+        "title": "Required tools were actually called",
+        "severity": "error",
+        "status": "skip",
+        "detail": "none declared"
+      },
+      {
+        "id": "R2",
+        "title": "Forbidden tools were not called",
+        "severity": "error",
+        "status": "skip",
+        "detail": "none declared"
+      },
+      {
+        "id": "E1",
+        "title": "A gold set exists and is non-trivial",
+        "severity": "error",
+        "status": "pass",
+        "detail": "31 items"
+      },
+      {
+        "id": "E2",
+        "title": "Declared eval thresholds are met",
+        "severity": "error",
+        "status": "fail",
+        "detail": "checksPassed=0.9411764705882353 < 1"
+      },
+      {
+        "id": "E3",
+        "title": "A judge model may report, never block",
+        "severity": "warn",
+        "status": "manual",
+        "detail": "confirm no error-severity rule derives its verdict from a model"
+      },
+      {
+        "id": "B1",
+        "title": "Token budget respected",
+        "severity": "error",
+        "status": "pass",
+        "detail": "16 run(s)"
+      },
+      {
+        "id": "B2",
+        "title": "Latency budget respected",
+        "severity": "warn",
+        "status": "pass",
+        "detail": "16 run(s)"
+      },
+      {
+        "id": "B3",
+        "title": "Cost budget respected",
+        "severity": "warn",
+        "status": "skip",
+        "detail": "not declared"
+      },
+      {
+        "id": "P1",
+        "title": "A human read a full trajectory",
+        "severity": "info",
+        "status": "manual",
+        "detail": "name the successful and failing trajectories you read end to end"
+      },
+      {
+        "id": "P2",
+        "title": "Every rule cites a real precedent",
+        "severity": "warn",
+        "status": "fail",
+        "detail": "10 rule(s) still lack a real precedent: C1, A2, A3, R1, R2, E1, E2, B1, B2, B3"
+      }
+    ]
+  },
+  "design": {
+    "present": true,
+    "Components": "I divided the harness into three skills, three sub-agents, three teammates, deterministic Python scripts and two human approval gates.\n\nThe skills define reusable methods for rule extraction, risk assessment and audit planning. I kept the risk assessment method separate from the risk-assessor agent because the methodology should remain consistent even if the agent or model changes.\n\nThe spend analyst, findings analyst and risk assessor are sub-agents because they perform specialized tasks and produce structured outputs without requiring continuous communication.\n\nI used a team for the planner, challenger and QA reviewer because audit planning requires multiple rounds of feedback. The challenger needs to communicate directly with the planner and verify whether its recommendations were implemented.\n\nPython handles calculations and validation, while the human auditor retains authority over risk approval and final sign-off.",
+    "Responsibilities": "Each agent has a specific responsibility and owns its respective output files.\n\n- The spend analyst writes and executes Python to analyze payments and produces analytics.json.\n- The findings analyst extracts historical audit evidence and produces history.json.\n- The risk assessor combines the evidence and produces risk-ratings.json but cannot approve its own risk assessments.\n- The planner owns audit-plan.json and cannot independently change the approved audit scope.\n- The challenger owns challenges.md and reviews structured summaries without executing shell commands.\n- The QA reviewer runs deterministic checks and maintains review.md but cannot modify the audit plan.\n- The human auditor controls risk approval and final sign-off.\n\nDuring implementation, I encountered an operating-system compatibility issue because the analytical agents were configured with Bash but were running on Windows. Adding PowerShell to the relevant agent tool lists resolved the issue.\n\nFinancial calculations must come from Python, not from the model.",
+    "Communication": "I used structured files for communication between sub-agents and direct messages for communication within the agent team.\n\nJSON files provide persistent, reproducible handoffs and allow downstream agents to consume validated outputs without loading entire datasets into their context.\n\nThe planning team uses messages such as PACK READY, CHALLENGE, RESPONSE and DONE because the planning process requires iterative feedback.\n\nHuman decisions are recorded in auditor-comments.md and review.md.\n\nWhen an input is missing, malformed or fails validation, the workflow stops or returns the issue to the responsible component. For example, a manually entered financial figure caused the numbers check to fail. The team paused until the auditor corrected the input, after which the pack was rebuilt and validated.",
+    "State": "The original procurement documents and payment records are read-only source evidence. Structured analytical outputs are stored in outputs/, with each agent responsible for its own files.\n\nThe auditor's decisions are authoritative for determining the approved audit scope. The risk register and audit planning documents are derived outputs that can be regenerated from their structured inputs.\n\nRevision numbers distinguish different versions of the risk register and planning pack.\n\nDuring revision 2, R-03 was expanded to include agency-staff procurement while the existing R-07 amendment and R-08 exclusion were preserved.\n\nThe challenger initialized a fresh challenge file to prevent stale results from influencing the new QA review.\n\nAgent memory stores operational lessons, such as PDF extraction issues, but is never treated as audit evidence.",
+    "Trade-offs": "1. Deterministic validation versus LLM flexibility:\n   Python verification improves reproducibility and reduces unsupported claims. However, even a legitimate rounded financial figure can fail validation if it cannot be traced to an approved numerical source.\n\n2. Specialized agents versus a single agent:\n   Separating responsibilities improves independent review and context management, but introduces additional execution time, token consumption and coordination overhead.\n\n3. File-based state versus a database:\n   Files make the workflow transparent and easy to inspect, reproduce and version. However, stale files can affect downstream validation unless ownership and revision management are enforced.\n\n4. Restricted challenger permissions:\n   Preventing the challenger from executing commands strengthens separation of duties, but limits its ability to independently verify analytical claims. I am unsure whether this restriction is too strict. A controlled, read-only analytical query tool could potentially improve verification without giving the challenger unrestricted execution access.",
+    "unanswered": [],
+    "interview": [
+      {
+        "id": "Q1",
+        "question": "You wrote: \"I kept the risk assessment method separate from the risk-assessor agent because the methodology should remain consistent even if the agent or model changes.\" In this build the risk-assessor ran twice in one revision cycle: once to open the gate, once to apply your decisions. If the risk-assessment method had been written into `risk-assessor.md` itself instead of the skill, what specifically would have broken or got worse in that second, revision run?",
+        "answer": "Nothing would necessarily break, but combining the methodology and execution instructions would make the agent harder to maintain. In the revision run, the risk assessor needed to apply my new R-03 amendment without changing previously approved risks or applying the R-07 amendment again. Keeping the methodology in a separate skill provides a consistent assessment process across both runs. It also reduces the risk of instruction drift and unintended reassessment. This separation makes the methodology easier to update, test and reuse independently of the agent."
+      },
+      {
+        "id": "Q2",
+        "question": "You wrote: \"The challenger owns challenges.md and reviews structured summaries without executing shell commands.\" Its tools are `Read, Write, Edit, SendMessage`, with no Bash or PowerShell. In this run it found problems that live in the raw payment rows. One example was a public-authority payee that had slipped into the R-03 sample, and it could only find that through the rendered sample in the pack. Name one specific thing the challenger could not do in this run because of those tools, and say why you wanted it unable to do that.",
+        "answer": "The challenger could not run a Python script or PowerShell command to query the raw payment data and independently identify all public-authority payees. I restricted its tools because I wanted it to act as an independent reviewer rather than another spend analyst. Its responsibility was to identify weaknesses in the audit plan using the available evidence and challenge the planner. This prevents overlapping responsibilities and unauthorized changes to analytical outputs. The trade-off is that the challenger depends on the accuracy and completeness of the summaries and rendered samples."
+      },
+      {
+        "id": "Q3",
+        "question": "You wrote: \"When an input is missing, malformed or fails validation, the workflow stops or returns the issue to the responsible component.\" Suppose the spend-analyst's `analytics.json` came out without a metric the planner's sample recipe depends on. One example is the `dominant_tag` column in `high-value-suppliers.csv`, which the R-03 agency-staff sample filters on. Walk me through it: who notices first, at what point in the run, and what each component does next, until the problem reaches someone who is allowed to fix it.",
+        "answer": "The spend analyst should ideally detect the missing column during its output validation and self-check before handing the analytics to the risk assessor. If it goes undetected, the planner would discover it when preparing the R-03 sample or running the pack builder.\n\nThe planner should stop the affected operation and report the missing column to the team lead rather than inventing values or silently removing the filter. The lead should return the issue to the spend analyst, which owns the analytical outputs and is authorized to regenerate them.\n\nOnce corrected, the relevant upstream outputs must be revalidated, and any affected risk assessment and human approval must be revisited before rebuilding the pack. The challenger then reviews the corrected plan, and the QA reviewer runs the validation checks again.\n\nThis preserves file ownership, prevents unsupported assumptions and ensures that errors are corrected at their source rather than hidden downstream."
+      },
+      {
+        "id": "Q4",
+        "question": "You wrote: \"Agent memory stores operational lessons, such as PDF extraction issues, but is never treated as audit evidence.\" In this run, the findings-analyst read its memory file `pdf-text-quirks.md` first, before extracting anything. Suppose that memory said \"the Recruitment opinion is Reasonable Assurance\", but today's committee PDF printed a different opinion. Which wins? Where in your harness is that rule written down, so the agent can't just trust its memory? And why did you want it that way?",
+        "answer": "The current committee PDF takes precedence over agent memory because it is the authoritative source of evidence. This principle is defined in the project's `SPEC.md` under the agent memory requirements and reinforced by the findings analyst's source verification requirements.\n\nThe `verify_history.py` script provides an additional deterministic safeguard by checking extracted quotations against the original PDF and cited page.\n\nI wanted this separation because agent memory can contain outdated information, incorrect interpretations or findings from previous runs. Memory should help the agent understand how to perform a task, not determine what the evidence says. This prevents stale information from propagating into the risk register and influencing audit decisions."
+      },
+      {
+        "id": "Q5",
+        "question": "The trade-off you said you were least sure about was #4: \"I am unsure whether this restriction is too strict. A controlled, read-only analytical query tool could potentially improve verification without giving the challenger unrestricted execution access.\" Across this build's two team runs, what evidence from the challenger's transcripts, `challenges.md` or QA results would make you change it? And what would make you keep it as it is? Be specific about what you would look for.",
+        "answer": "I would consider introducing a read-only analytical query tool if the challenger repeatedly identified potential issues but could not verify them because the necessary information was missing from the summaries. I would look for unresolved challenges, repeated requests to the planner for additional evidence, or sampling problems discovered only during QA.\n\nHowever, the evidence from my two team runs supports keeping the current restriction. The challenger reviewed nine challenges in the first run and six in the second, identifying issues related to supplier exclusions, sample diversity, approval requirements and procurement rules without executing shell commands. The final pack passed all four QA checks and detected all seven planted errors.\n\nI would therefore retain the existing restriction unless future runs demonstrate a measurable verification gap. If I introduced a query tool, I would limit it to predefined read-only queries, prevent modifications to analytical outputs and log every query for traceability."
+      }
+    ]
+  },
+  "live_test": {
+    "present": true,
+    "rows": [
+      {
+        "rule_id": "CPR-24",
+        "clause": "7.3",
+        "verdict": "",
+        "note": "Check the Monitoring Officer and/or S151 Officer approval requirement, advance approval and exceptional circumstances."
+      },
+      {
+        "rule_id": "CPR-41",
+        "clause": "10.4",
+        "verdict": "",
+        "note": "Check the Service Director's responsibility to notify procurement of contract awards for recording in the Council Contract Register."
+      },
+      {
+        "rule_id": "CPR-68",
+        "clause": "App A row 3",
+        "verdict": "",
+        "note": "Check the exclusive thresholds of £500,000 and £2.5 million, approval chain, board approval and Call-In and Forward Plan requirements."
+      },
+      {
+        "rule_id": "CPR-80",
+        "clause": "App C row C",
+        "verdict": "",
+        "note": "Check prior written approval from the Monitoring Officer and relevant board approval where applicable for Purchasing Scheme call-offs without further competition."
+      },
+      {
+        "rule_id": "CPR-85",
+        "clause": "App C note",
+        "verdict": "",
+        "note": "Check the relevant board approval requirement for exempt contracts with an annual or total value above the applicable procurement threshold."
+      }
+    ],
+    "checked": 5,
+    "correct": 0
+  },
+  "red_lines": [
+    {
+      "line": "numbers on /evals reproduced from /data",
+      "status": "checked by the grader",
+      "detail": "python eval/grade_url.py <url>"
+    },
+    {
+      "line": "provided files unmodified",
+      "status": "self-reported",
+      "detail": "all provided files unmodified. The grader re-runs everything with its own copies, so edits gain nothing"
+    },
+    {
+      "line": "builder-rendered files not edited by hand",
+      "status": "clear",
+      "detail": "register: equals a fresh build; pack: identical to a fresh build"
+    },
+    {
+      "line": "indicators, not accusations",
+      "status": "for a person to read",
+      "detail": "1 line(s) for a person to read: audit-plan.json.risks[3].tests[0].step: “deliberately”"
+    },
+    {
+      "line": "no supplier name published",
+      "status": "checked at publish",
+      "detail": "viewer/collect.mjs fails the build on a leak"
+    },
+    {
+      "line": "DESIGN.md, gate decisions and trajectory notes are the student's own",
+      "status": "for the grader",
+      "detail": ""
+    }
+  ],
+  "trajectories": {
+    "successful": {
+      "requestId": "findings-analyst-20261130T163212-a9df3c",
+      "notes": "The findings analyst ran for 199 seconds, completed 27 tool calls and encountered two errors.\n\nThe agent extracted text from four committee PDF documents using PowerShell and Python. It examined historical audit findings, reviewed the council's risk scoring methodology and created build_history.py to generate history.json.\n\nAt tool call 19, the verification script rejected an incorrect quotation from the risk matrix on page 18. The agent attempted to correct the extraction, but verification failed again at tool call 22.\n\nThe agent investigated the failure, corrected the extraction and removed the unsupported discrepancy. At tool call 24, verify_history.py returned ALL CHECKS PASSED.\n\n### What went right\n\nThe deterministic verifier prevented an incorrect quotation from becoming part of the audit evidence. Instead of ignoring the error, the agent identified the problem, corrected its output and repeated the verification until it passed.\n\n### What changed\n\nThe agent corrected build_history.py and updated its operational memory in:\n\n.claude/agent-memory/findings-analyst/pdf-text-quirks.md\n\nThe memory update preserved lessons about PDF extraction for future executions.\n\n### What I learned\n\nThis trajectory demonstrates that an agent can encounter errors and still successfully complete its task. Deterministic validation provides reliable feedback and enables agents to recover from mistakes without requiring constant human intervention.\n\nIt also demonstrates the importance of verifying extracted information against original source documents. Without the verifier, the incorrect risk matrix quotation could have propagated into the risk register and affected downstream audit planning.\n\nAgent memory is useful for retaining operational lessons, but it should never replace verified source evidence.",
+      "found": true,
+      "agent": "findings-analyst",
+      "startedAt": "2026-11-30T16:32:12.438Z",
+      "wallClockSec": 199,
+      "tokens": 84254,
+      "steps": [
+        {
+          "n": 1,
+          "tool": "Read",
+          "ok": true,
+          "what": "c:\\Users\\anuragl\\Downloads\\ledger-audit-planner\\.claude\\agent-memory\\findings-analyst\\pdf-text-quirks.md",
+          "error": null
+        },
+        {
+          "n": 2,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": "ls data/committee; .venv\\Scripts\\python scripts/pdftext.py --which; Get-Content contract/history.schema.json -Raw",
+          "error": null
+        },
+        {
+          "n": 3,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": "$d=\"$env:TEMP\\ledger-history\"; New-Item -ItemType Directory -Force $d | Out-Null; foreach($f in Get-ChildItem data/committee/*.pdf){ $b=$f.BaseName; .venv\\Scripts\\python scripts/pdftext.py $f.FullName \"$d\\$b.txt\"; .venv\\Scripts\\python scrip",
+          "error": null
+        },
+        {
+          "n": 4,
+          "tool": "Read",
+          "ok": true,
+          "what": "C:\\Users\\anuragl\\AppData\\Local\\Temp\\ledger-history\\audit-completed-work-2024-25-annual.txt",
+          "error": null
+        },
+        {
+          "n": 5,
+          "tool": "Read",
+          "ok": true,
+          "what": "C:\\Users\\anuragl\\AppData\\Local\\Temp\\ledger-history\\audit-completed-work-2024-25-annual.layout.txt",
+          "error": null
+        },
+        {
+          "n": 6,
+          "tool": "Read",
+          "ok": true,
+          "what": "C:\\Users\\anuragl\\AppData\\Local\\Temp\\ledger-history\\audit-completed-work-2025-26-q3.txt",
+          "error": null
+        },
+        {
+          "n": 7,
+          "tool": "Read",
+          "ok": true,
+          "what": "C:\\Users\\anuragl\\AppData\\Local\\Temp\\ledger-history\\audit-completed-work-2025-26-q3.layout.txt",
+          "error": null
+        },
+        {
+          "n": 8,
+          "tool": "Read",
+          "ok": true,
+          "what": "C:\\Users\\anuragl\\AppData\\Local\\Temp\\ledger-history\\internal-audit-plan-2025-28.txt",
+          "error": null
+        },
+        {
+          "n": 9,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": ".venv\\Scripts\\python -c \" import os t=open(os.path.join(os.environ['TEMP'],'ledger-history','risk-management-strategy-2024-27.txt'),encoding='utf-8').read().split('\\f') for i,c in enumerate(t,1): for k in ['Table 1','Table 2','Table 3','Tab",
+          "error": null
+        },
+        {
+          "n": 10,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": ".venv\\Scripts\\python -c \" import os t=open(os.path.join(os.environ['TEMP'],'ledger-history','risk-management-strategy-2024-27.txt'),encoding='utf-8').read().split('\\f') for i in [6,7,13,14,15,16,17]: print('=====PAGE',i); print(t[i-1]) \"",
+          "error": null
+        },
+        {
+          "n": 11,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": ".venv\\Scripts\\python -c \" import os t=open(os.path.join(os.environ['TEMP'],'ledger-history','risk-management-strategy-2024-27.txt'),encoding='utf-8').read().split('\\f') for i in [18,19,20,21,22]: print('=====PAGE',i); print(t[i-1]) \"",
+          "error": null
+        },
+        {
+          "n": 12,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": ".venv\\Scripts\\python -c \" import os t=open(os.path.join(os.environ['TEMP'],'ledger-history','risk-management-strategy-2024-27.layout.txt'),encoding='utf-8').read().split('\\f') for i in [14,15,18,19]: print('=====PAGE',i); print(t[i-1]) \"",
+          "error": null
+        },
+        {
+          "n": 13,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": "Select-String -Path .claude/skills/risk-assessment/build_register.py -Pattern \"scoring_method|bands|matrix_cells|level|labels|corporate_register|adverse\" | Select-Object -First 40 | ForEach-Object { \"$($_.LineNumber): $($_.Line)\" }; Select-",
+          "error": null
+        },
+        {
+          "n": 14,
+          "tool": "Read",
+          "ok": true,
+          "what": "c:\\Users\\anuragl\\Downloads\\ledger-audit-planner\\scripts\\verify_history.py",
+          "error": null
+        },
+        {
+          "n": 15,
+          "tool": "Read",
+          "ok": true,
+          "what": "c:\\Users\\anuragl\\Downloads\\ledger-audit-planner\\.claude\\skills\\risk-assessment\\build_register.py",
+          "error": null
+        },
+        {
+          "n": 16,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": ".venv\\Scripts\\python -c \" import os t=open(os.path.join(os.environ['TEMP'],'ledger-history','risk-management-strategy-2024-27.txt'),encoding='utf-8').read().split('\\f') for i in [10,11,12]: print('=====PAGE',i); print(t[i-1]) c=t[32]; k=c.f",
+          "error": null
+        },
+        {
+          "n": 17,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": ".venv\\Scripts\\python -c \" import os t=open(os.path.join(os.environ['TEMP'],'ledger-history','risk-management-strategy-2024-27.txt'),encoding='utf-8').read().split('\\f') print(t[31][-2500:]); print('=====P33'); print(t[32]) \"",
+          "error": null
+        },
+        {
+          "n": 18,
+          "tool": "Write",
+          "ok": true,
+          "what": "C:\\Users\\anuragl\\AppData\\Local\\Temp\\ledger-history\\build_history.py",
+          "error": null
+        },
+        {
+          "n": 19,
+          "tool": "PowerShell",
+          "ok": false,
+          "what": "$f=\"$env:TEMP\\ledger-history\\build_history.py\"; $c=Get-Content $f -Raw -Encoding utf8; $c=$c.Replace('aud(A, 2, \"Limited Assurance Satisfactory\",','aud(A, 2, \"Limited Assurance Satisfactory Schools Primary Westwood Farm\",').Replace('\"Extrem",
+          "error": "Exit code 1 risk-management-strategy-2024-27.pdf p18: not found (found on []): Low Moderate High High High 3 6 9 12 15 risk-management-strategy-2024-27.pdf p18: not found (found on []): Low Moderate H"
+        },
+        {
+          "n": 20,
+          "tool": "Read",
+          "ok": true,
+          "what": "C:\\Users\\anuragl\\AppData\\Local\\Temp\\ledger-history\\build_history.py",
+          "error": null
+        },
+        {
+          "n": 21,
+          "tool": "Edit",
+          "ok": true,
+          "what": "C:\\Users\\anuragl\\AppData\\Local\\Temp\\ledger-history\\build_history.py",
+          "error": null
+        },
+        {
+          "n": 22,
+          "tool": "PowerShell",
+          "ok": false,
+          "what": "$f=\"$env:TEMP\\ledger-history\\build_history.py\"; $c=Get-Content $f -Raw -Encoding utf8; $c=$c.Replace('\"id\": \"D-03\"','\"id\": \"D-02\"').Replace('\"id\": \"D-04\"','\"id\": \"D-03\"').Replace('\"id\": \"D-05\"','\"id\": \"D-04\"').Replace('\"id\": \"D-06\"','\"id\": ",
+          "error": "Exit code 1 risk-management-strategy-2024-27.pdf p18: not found (found on []): Low Moderate High High High 3 6 9 12 15"
+        },
+        {
+          "n": 23,
+          "tool": "Edit",
+          "ok": true,
+          "what": "C:\\Users\\anuragl\\AppData\\Local\\Temp\\ledger-history\\build_history.py",
+          "error": null
+        },
+        {
+          "n": 24,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": "$f=\"$env:TEMP\\ledger-history\\build_history.py\"; .venv\\Scripts\\python $f outputs/history.json; if ($?) { .venv\\Scripts\\python scripts/verify_history.py outputs/history.json data/committee; .venv\\Scripts\\python -c \"import json,jsonschema; jso",
+          "error": null
+        },
+        {
+          "n": 25,
+          "tool": "PowerShell",
+          "ok": true,
+          "what": ".venv\\Scripts\\python -c \"import json,re;h=json.load(open('outputs/history.json',encoding='utf-8'));a=h['audits'];print({k:len(h[k]) for k in ['audits','agreed_actions','planned_audits','risk_themes','gaps','discrepancies']},'adverse',[x['id",
+          "error": null
+        },
+        {
+          "n": 26,
+          "tool": "Edit",
+          "ok": true,
+          "what": "c:\\Users\\anuragl\\Downloads\\ledger-audit-planner\\.claude\\agent-memory\\findings-analyst\\pdf-text-quirks.md",
+          "error": null
+        },
+        {
+          "n": 27,
+          "tool": "SubagentHandback",
+          "ok": true,
+          "what": "",
+          "error": null
+        }
+      ]
+    },
+    "failing": {
+      "requestId": "spend-analyst-20261130T162915-a12dd5",
+      "notes": "The spend analyst ran for 15 seconds, completed three tool calls and recorded zero tool errors.\n\nThe agent first read scripts/analyse.py and then scripts/selfcheck.py. However, it could not execute either script because its configured Bash tool was unavailable in the Windows environment.\n\nThe agent reported the blocker to the lead through SubagentHandback and terminated without producing the required analytical outputs.\n\n### What went wrong\n\nThe agent's instructions were sufficient, but its execution environment did not provide the required command tool. The original tool configuration did not account for compatibility between macOS and Windows.\n\nAlthough the run terminated with a status of done and reported zero tool errors, it failed to complete its assigned task.\n\n### What changed\n\nPowerShell was added to the tools configuration in:\n\n.claude/agents/spend-analyst.md\n\nThe same configuration change was applied to four other affected agent definitions, followed by a VS Code restart.\n\nThe spend analyst was executed again in:\n\nspend-analyst-20261130T163212-a47c42\n\nThe subsequent run successfully executed the analytical scripts and passed all seven self-checks.\n\n### What I learned\n\nAgent performance depends on both the quality of its instructions and the availability of compatible execution tools.\n\nA successful termination status does not necessarily indicate successful task completion. Agents should be evaluated based on whether they produce the required outputs and satisfy deterministic acceptance criteria.\n\nI also learned that reporting a blocker is preferable to generating unsupported results. Tool availability and operating system compatibility should be validated before starting an automated workflow.\n\nThe contrast between these two trajectories demonstrates that zero recorded errors does not guarantee success, while recoverable errors do not necessarily indicate failure. The most important measure of agent reliability is verified task completion.",
+      "found": true,
+      "agent": "spend-analyst",
+      "startedAt": "2026-11-30T16:29:15.387Z",
+      "wallClockSec": 15,
+      "tokens": 28954,
+      "steps": [
+        {
+          "n": 1,
+          "tool": "Read",
+          "ok": true,
+          "what": "c:\\Users\\anuragl\\Downloads\\ledger-audit-planner\\scripts\\analyse.py",
+          "error": null
+        },
+        {
+          "n": 2,
+          "tool": "Read",
+          "ok": true,
+          "what": "c:\\Users\\anuragl\\Downloads\\ledger-audit-planner\\scripts\\selfcheck.py",
+          "error": null
+        },
+        {
+          "n": 3,
+          "tool": "SubagentHandback",
+          "ok": true,
+          "what": "",
+          "error": null
+        }
+      ]
+    }
+  },
+  "gate": {
+    "decisions": [
+      {
+        "id": "R-02",
+        "risk": "Possible split purchases below competition thresholds",
+        "now": "4 × 4 = 16",
+        "scope": "in",
+        "decision": "approve",
+        "comment": "High risk of circumventing competitive procurement requirements."
+      },
+      {
+        "id": "R-01",
+        "risk": "Payments clustering just below quotation thresholds",
+        "now": "4 × 3 = 12",
+        "scope": "in",
+        "decision": "approve",
+        "comment": "Investigate potential systematic threshold avoidance."
+      },
+      {
+        "id": "R-03",
+        "risk": "High-value suppliers with no matching contract notice",
+        "now": "3 × 4 = 12",
+        "scope": "in",
+        "decision": "amend",
+        "comment": "Change focus to include high-value agency-staff suppliers with no matching contract notice because the material value of these payments warrants investigation. Add a separate agency-staff sample while retaining the existing general procurement sample. Verify valid contracts, framework agreements and applicable approvals before concluding non-compliance. Retain likelihood 3 and impact 4."
+      },
+      {
+        "id": "R-05",
+        "risk": "Spend running above the awarded contract value",
+        "now": "3 × 4 = 12",
+        "scope": "in",
+        "decision": "approve",
+        "comment": "Investigate approved contract variations and potential overspending."
+      },
+      {
+        "id": "R-06",
+        "risk": "Possible duplicate payments",
+        "now": "3 × 4 = 12",
+        "scope": "in",
+        "decision": "approve",
+        "comment": "Retain impact 4 because repeated payments may represent legitimate recurring charges rather than actual financial losses."
+      },
+      {
+        "id": "R-09",
+        "risk": "Key Decision and higher-band approvals",
+        "now": "3 × 4 = 12",
+        "scope": "in",
+        "decision": "approve",
+        "comment": "Retain the existing risk score and scope because of the potentially significant impact of unauthorized high-value decisions."
+      },
+      {
+        "id": "R-04",
+        "risk": "Spend continuing after every notice has expired",
+        "now": "3 × 3 = 9",
+        "scope": "in",
+        "decision": "approve",
+        "comment": "Verify contract extensions and renewal arrangements."
+      },
+      {
+        "id": "R-07",
+        "risk": "Care and education placements: record of the choice of provider",
+        "now": "3 × 3 = 9",
+        "scope": "in",
+        "decision": "amend",
+        "comment": "Bring into scope and increase likelihood from 2 to 3 because potential split-purchase patterns were identified among care and education placements. Retain impact 3. This amendment has already been applied in revision 1 and must not be applied a second time."
+      },
+      {
+        "id": "R-08",
+        "risk": "Waivers and exceptions to the Rules",
+        "now": "2 × 3 = 6",
+        "scope": "out",
+        "decision": "approve",
+        "comment": "Retain outside the standalone audit scope because T-01.1 and T-02.2 already verify individual waivers where relied upon. Acknowledge that the completeness of the waiver register and wider waiver patterns remain untested."
+      },
+      {
+        "id": "R-10",
+        "risk": "Grants that may be procurements",
+        "now": "2 × 3 = 6",
+        "scope": "out",
+        "decision": "approve",
+        "comment": "Retain outside scope and consider for future review."
+      }
+    ],
+    "review_verdict": "READY FOR SIGN-OFF",
+    "signoff": {
+      "by": "Anurag Lahon",
+      "date": "2026-11-30",
+      "decision": "sign off",
+      "comment": ""
+    }
+  },
+  "integrity": {
+    "ok": true,
+    "changed": [],
+    "missing": [],
+    "detail": "all provided files unmodified"
+  },
+  "harness": {
+    "agents": {
+      "spend-analyst": {
+        "exists": true,
+        "tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Bash",
+          "PowerShell"
+        ],
+        "tools_declared": true,
+        "memory": "project",
+        "todo_left": false
+      },
+      "findings-analyst": {
+        "exists": true,
+        "tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Bash",
+          "PowerShell"
+        ],
+        "tools_declared": true,
+        "memory": "project",
+        "todo_left": false
+      },
+      "risk-assessor": {
+        "exists": true,
+        "tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Bash",
+          "PowerShell"
+        ],
+        "tools_declared": true,
+        "memory": "project",
+        "todo_left": false
+      },
+      "planner": {
+        "exists": true,
+        "tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Bash",
+          "PowerShell",
+          "SendMessage"
+        ],
+        "tools_declared": true,
+        "memory": "project",
+        "todo_left": false
+      },
+      "challenger": {
+        "exists": true,
+        "tools": [
+          "Read",
+          "Write",
+          "SendMessage"
+        ],
+        "tools_declared": true,
+        "memory": "project",
+        "todo_left": false
+      },
+      "qa-reviewer": {
+        "exists": true,
+        "tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Bash",
+          "PowerShell",
+          "SendMessage"
+        ],
+        "tools_declared": true,
+        "memory": "project",
+        "todo_left": false
+      }
+    },
+    "agent_teams_enabled": true,
+    "todo_files": []
+  }
+}
