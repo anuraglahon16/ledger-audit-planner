@@ -1,0 +1,107 @@
+`outputs/rules.json` is written and both checks pass. The verifier's last line, as printed:
+
+```
+ALL CHECKS PASSED (87 rules, 77 excluded, 0 warning(s))
+```
+
+The schema check also printed `schema ok`.
+
+## Counts
+- **87 rules:** 45 `required-action`, 26 `approver`, 15 `threshold`, 1 `anti-avoidance` (6.16).
+- **77 excluded units**, each with a reason.
+- **Coverage:** 161 units found, 161 accounted for. That is all 141 numbered clauses the regex found in the plain text, plus 20 appendix units: App A rows 1–4, App B rows A/B1/B2/C/D and footnotes `*` to `****`, and App C rows A–F plus the note under the table.
+- **Units that became two rules:**
+  - App B rows B1 and B2: one rule for the quote cell, one for the CDP notice cell.
+  - App C row E: one rule below the Threshold, one above it.
+
+## Parameters waiting for you (all `null`)
+| Key | Defined by |
+|---|---|
+| `procurement_threshold_goods_services` | 1.4; App B note `***` item 2 |
+| `procurement_threshold_works` (works and concession) | 1.4; App B note `***` item 1 |
+| `procurement_threshold_light_touch` | 1.4; App B note `***` item 3 |
+| `procurement_threshold_relevant` | 1.4; App B note `***` |
+
+`procurement_threshold_relevant` is a fourth key that I added, not one of the three thresholds the document lists. Many clauses say "the relevant Threshold" without naming a contract type, so this key stands for "whichever of the three applies". Tests that need any of these are skipped until you supply a value with a source.
+
+## Rules
+| rule_id | clause | page | type | thresholds | approver |
+|---|---|---|---|---|---|
+| CPR-01 | 3.5 | 2 | required-action | > T(goods/services) | – |
+| CPR-02 | 4.1 | 2 | approver | – | Council / Executive / Scheme of Delegation |
+| CPR-03 | 4.2 | 3 | required-action | – | – |
+| CPR-04 | 4.3 | 3 | threshold | > £500,000 | Council (Key Decision) |
+| CPR-05 | 4.4 | 3 | approver | – | per Appendix A |
+| CPR-06–10 | 5.1, 5.1.1, 5.2, 5.2.1, 5.3 | 3 | req-action / threshold (> £500, > £5,000) | | relevant board (5.3) |
+| CPR-11 | 6.4 | 4 | required-action | – | – |
+| CPR-12 | 6.10 | 4 | threshold | > T(relevant) | – |
+| CPR-13 | 6.11 | 4 | required-action | – | – |
+| CPR-14 | 6.14 | 4 | approver | – | Service Lead for Procurement & Commissioning |
+| CPR-15 | 6.16 | 5 | anti-avoidance | – | – |
+| CPR-16 | 6.19 | 5 | threshold | > T(relevant) | – |
+| CPR-17–22 | 6.20, 6.21, 6.22, 6.24, 6.25, 6.26 | 5–6 | req-action / approver | – | MO (6.21), Procurement Officer, Service Director |
+| CPR-23 | 7.2 | 6 | threshold | ≥ £25,000 | – |
+| CPR-24, 25 | 7.2.2, 7.3 | 6 | approver | – | ED/CE; MO and/or S.151 |
+| CPR-26 | 7.4.1 | 6 | approver | ≤ T(relevant) | S.151 Officer |
+| CPR-27 | 7.4.2 | 6 | approver | > T(relevant), ≤ £500,000 | S.151 + relevant board |
+| CPR-28 | 7.4.3 | 6 | approver | > £500,000 | Executive + boards |
+| CPR-29–34 | 7.5, 7.5.1–7.5.4, 7.6 | 6–7 | req-action / approver | – | relevant board; S.151 (7.5.3) |
+| CPR-35–39 | 8.2, 8.3, 9.1, 9.2, 9.3 | 7–8 | req-action / threshold (9.1 > T) | – | Service Director |
+| CPR-40–49 | 10.2–10.7, 10.7.7, 10.7.9.1, 10.7.9.2, 10.7.10 | 8–9 | req-action / approver (10.6) | – | MO, Legal Services, Service Lead |
+| CPR-50–60 | 11.1, 11.3, 11.4, 11.4.1–3, 11.5, 11.5.1–4 | 9 | req-action / approver | – | MO and S.151 (11.1); SD Finance & Property |
+| CPR-61–68 | 11.6, 11.8–11.14 | 9–10 | req-action / threshold (11.11 > T) / approver | – | Monitoring Officer |
+| CPR-69 | App A row 1 | 11 | approver | ≤ T(relevant) | Relevant Service Director |
+| CPR-70 | App A row 2 | 11 | approver | > T, < £500,000 | SD + relevant board |
+| CPR-71 | App A row 3 | 11 | approver | > £500,000, < £2,500,000 | SD with Portfolio Holder + board |
+| CPR-72 | App A row 4 | 11 | approver | ≥ £2,500,000 | Executive |
+| CPR-73 | App B row A | 12 | threshold | > £1,000, < £25,000 | – |
+| CPR-74, 75 | App B row B1 | 12 | threshold | ≥ £25,000, < T(goods/services) | – |
+| CPR-76, 77 | App B row B2 | 12 | threshold | ≥ £25,000, < £500,000 | – |
+| CPR-78 | App B row C | 12 | threshold | > £500,000, < T(relevant) | – |
+| CPR-79 | App B row D | 12 | threshold | > T(relevant) | – |
+| CPR-80–83 | App C rows A–D | 14 | approver / req-action (B) | – | MO (+ board); S151 (D) |
+| CPR-84, 85 | App C row E | 14 | approver | < T / > T | MO and S151 / relevant board |
+| CPR-86 | App C row F | 15 | required-action | – | Service Directors |
+| CPR-87 | App C note | 15 | approver | > T(relevant) | relevant board |
+
+Some rows group several rules. The full per-rule fields are in the file.
+
+## Notes recorded in the file
+1. **Blank part numbers:** the heading on page 1 reads "Part []", and App A row 3 refers to "Parts [] (CallIn) and [] (Forward Plan)".
+2. **6.23** is numbered but contains only a heading.
+3. **"Should" against "must":** 6.8 says portal advertising "should" be done, but App B rows B1/B2 say a CDP notice "must" be published. App B rows C and D say an advert "should" be placed, which is weaker than B1/B2 and 6.10.
+4. **Gaps between App B bands:**
+   - A works contract of exactly £500,000 falls in neither row B2 nor row C.
+   - Row A starts "Above £1,000", so nothing is stated for contracts of £1,000 or less.
+5. **Mixed thresholds in App B row C:** it covers works, concession and light touch contracts, which have different thresholds.
+6. **App A row 4:** the band column says "£2.5million or more", but the cell says "in excess of". The cell also reads "Service Director / to award", which looks like a missing word.
+7. **App C row E:** it asks for an "extension report" on a variation. A value exactly at the Threshold falls in neither half.
+8. **Garbled wording:**
+   - App C row C's circumstance text.
+   - 7.4.2 ("provided and an exception report"). 7.4.2 also points to 7.3 for urgency, but the urgency provision is in 7.2.1.
+   - 11.5.3, whose sentence does not say what must be ensured about the contractor's status.
+9. **11.2** (the performance bond) is discretionary, yet 11.3 and 11.4 impose mandatory steps that depend on it.
+10. **6.11** refers to "member states", which may be out of date under PA2023.
+11. **5.2** requires publishing invitations to tender over £5,000, while App B row A says advertising is "None mandated".
+12. **10.1** says there "should" be written evidence of purchases, while 10.2 requires contracts "as detailed in Appendix B" to be in writing. Appendix B itself states no writing requirement.
+13. **No threshold values in the PDF:** none of the statutory thresholds are printed anywhere in the document.
+
+## Close calls for you to check
+- **Excluded although they contain "shall" or "must":**
+  - 3.2 (who interprets the Rules)
+  - 3.4 (the Best Value and Equality duties)
+  - 6.13 ("care must be taken … as necessary")
+  - 6.18 (procurement principles)
+
+  I judged that none of these has a concrete yes/no test.
+- **Kept as rules although they are permissive:**
+  - 7.2 (the £24,999.99 band)
+  - 8.2 (advice must be sought before using a Purchasing Scheme)
+  - 8.3 (the "shall" sentence)
+
+## Three quotes to check against the PDF
+1. **Table row (App B row A, p.12):** "At least one quote must be sought from an appropriate source."
+2. **Threshold clause (4.3, p.3):** "Any contract award with a value over £500,000 is a Key Decision of the Council."
+3. **Approver clause (11.14, p.10):** "Only the Monitoring Officer (or nominated officer) shall have discretion to select and instruct Counsel."
+
+The script that writes the JSON is in my scratch folder: `/private/tmp/claude-501/-Users-anuraglahon-Downloads-ledger-audit-planner/da28b3a2-cf54-4e19-b758-5e449fb05eae/scratchpad/build_rules.py`. The only file written in the repo is `outputs/rules.json`.

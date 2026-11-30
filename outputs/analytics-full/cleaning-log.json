@@ -1,0 +1,131 @@
+{
+ "workbooks": {
+  "Over500_2026_P02_-_published.xlsx": {
+   "header_row_found": 1,
+   "rows": 2892,
+   "gbp": 21785916.06,
+   "date_min": "2026-05-01 09:47:59.643000",
+   "date_max": "2026-06-04 19:53:23.093000"
+  },
+  "Over500_2026_P03_-_published.xlsx": {
+   "header_row_found": 2,
+   "rows": 3547,
+   "gbp": 31295535.61,
+   "date_min": "2026-06-01 08:58:34.760000",
+   "date_max": "2026-06-30 19:53:30.373000"
+  },
+  "Over500_2026_P04_-_published.xlsx": {
+   "header_row_found": 2,
+   "rows": 4168,
+   "gbp": 27345802.59,
+   "date_min": "2026-07-01 07:03:47.777000",
+   "date_max": "2026-07-31 17:53:34.623000"
+  }
+ },
+ "regexes": {
+  "exclusions": {
+   "redacted": "^\\s*REDACTED\\s*$",
+   "pension_statutory": "LGPS|PENSION|SUPERANNUATION",
+   "inter_authority": "\\bCOUNCILS?\\b|\\bROYAL BOROUGH OF\\b|\\bMETROPOLITAN BOROUGH\\b|\\bCOUNTY COUNCIL\\b|\\bBOROUGH COUNCIL\\b|\\bDISTRICT COUNCIL\\b"
+  },
+  "tags": {
+   "care_or_education_placement": "placement|residential|nursing|care home|home care|supported living|foster|\\bSEN\\b|independent school|respite|direct payment|provision care|Social Care \\| Third Party Payments \\| Private Contractors",
+   "grant": "grant|donation|subsidy",
+   "agency_staff": "\\bagency\\b|interim|locum|temporary staff",
+   "premises_non_procurement": "\\brents?\\b|\\brates\\b|business rates|utilit|service charge|\\blease"
+  }
+ },
+ "exclusions": {
+  "redacted": {
+   "rows": 2015,
+   "gbp": 2746746.71,
+   "reason": "Supplier published as 'Redacted': one label covers many payees, so these rows can never be used in a supplier-level test.",
+   "regex": "^\\s*REDACTED\\s*$"
+  },
+  "pension_statutory": {
+   "rows": 0,
+   "gbp": 0.0,
+   "reason": "Pension / statutory contributions (LGPS, pension, superannuation): not a procurement.",
+   "regex": "LGPS|PENSION|SUPERANNUATION"
+  },
+  "inter_authority": {
+   "rows": 58,
+   "gbp": 11314893.56,
+   "reason": "Payments to other public authorities (word-boundary council / borough regex): not a procurement from the market.",
+   "regex": "\\bCOUNCILS?\\b|\\bROYAL BOROUGH OF\\b|\\bMETROPOLITAN BOROUGH\\b|\\bCOUNTY COUNCIL\\b|\\bBOROUGH COUNCIL\\b|\\bDISTRICT COUNCIL\\b"
+  }
+ },
+ "inter_authority_top20": {
+  "Royal Borough of Windsor and Maidenhead": 12,
+  "HAMPSHIRE COUNTY COUNCIL": 10,
+  "READING BOROUGH COUNCIL": 10,
+  "OXFORDSHIRE COUNTY COUNCIL": 5,
+  "WEST BERKSHIRE COUNCIL": 4,
+  "WOKINGHAM BOROUGH COUNCIL": 3,
+  "TAMESIDE  METROPOLITAN BOROUGH": 2,
+  "SOUTHAMPTON CITY COUNCIL": 2,
+  "CITY OF LONDON (COUNCILS)": 2,
+  "ROYAL BOROUGH OF WINDSOR & MAIDENHEAD": 1,
+  "SLOUGH BOROUGH COUNCIL": 1,
+  "DEVON COUNTY COUNCIL": 1,
+  "EAST SUSSEX COUNTY COUNCIL": 1,
+  "KENT COUNTY COUNCIL": 1,
+  "GREAT SHEFFORD PARISH COUNCIL": 1,
+  "Buckinghamshire Council": 1,
+  "GLOUCESTERSHIRE COUNTY COUNCIL": 1
+ },
+ "rows_raw": 10607,
+ "rows_clean": 8534,
+ "tags": {
+  "care_or_education_placement": {
+   "rows": 5271,
+   "gbp": 24274496.95
+  },
+  "grant": {
+   "rows": 656,
+   "gbp": 10503172.8
+  },
+  "agency_staff": {
+   "rows": 24,
+   "gbp": 1285541.24
+  },
+  "premises_non_procurement": {
+   "rows": 202,
+   "gbp": 566114.26
+  },
+  "general_procurement": {
+   "rows": 2381,
+   "gbp": 29736288.74
+  }
+ },
+ "spend_window": {
+  "start": "2026-05-01",
+  "end": "2026-07-31"
+ },
+ "notices": {
+  "contracts_present": true,
+  "rows_loaded": 150,
+  "organisation_spellings": {
+   "West Berkshire Council": 115,
+   "West Berkshire": 20,
+   "WEST BERKSHIRE COUNCIL": 6
+  },
+  "organisation_filter": "Organisation Name uppercased contains 'WEST BERKSHIRE'",
+  "rows_kept_council": 141,
+  "notices_per_published_year": {
+   "2021": 7,
+   "2022": 10,
+   "2023": 39,
+   "2024": 52,
+   "2025": 28,
+   "2026": 5
+  },
+  "notice_supplier_rows": 210,
+  "notices_active_in_window": 62,
+  "notices_expired_before_window": 79,
+  "active_filter": "contract end date on or after the spend window start (2026-05-01) or blank",
+  "warnings": [
+   "Published year(s) ['2021', '2022'] look thin relative to other years: the export may be capped or incomplete."
+  ]
+ }
+}

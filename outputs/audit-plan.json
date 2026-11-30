@@ -1,0 +1,768 @@
+{
+  "generated_at": "2026-11-29T00:00:00Z",
+  "memo": {
+    "purpose": [
+      "This pack plans an internal audit of the council's procurement controls over the published payments from {{$.population.date_min}} to {{$.population.date_max}}. It tests whether the controls the Contract Procedure Rules require operated for the risks the auditor approved at the gate.",
+      "Every risk in this pack is an indicator to investigate, drawn from patterns in public data. Nothing here asserts wrongdoing by the council, a department, an officer or a supplier. A pattern is a reason to look at the records, not a conclusion."
+    ],
+    "background": [
+      "The Rules set the competition route by contract value [rule:CPR-66] [rule:CPR-67] [rule:CPR-71], forbid splitting a requirement to avoid them [rule:CPR-11], set the approver for each award band [rule:CPR-62] [rule:CPR-63] [rule:CPR-64] [rule:CPR-65], require notices on the CDP [rule:CPR-68] and approval of extensions and variations [rule:CPR-76] [rule:CPR-77] [rule:CPR-78].",
+      "The data used are the council's published payments ({{$.population.rows_after_exclusions}} payments after exclusions, covering {{$.population.months_covered}} months), the Contracts Finder notice export ({{$.contracts.rows_kept}} council notice rows kept) and the committee papers that record past audit opinions. Python scripts computed every figure; this memo quotes them through placeholders.",
+      "The risk register was rated by the risk-assessor and decided by the auditor at the gate. The auditor approved six risks as rated and amended one to bring it into scope with its score unchanged; three lower-rated risks stay out of scope by the auditor's decision. This pack plans exactly the approved, in-scope risks."
+    ],
+    "approach": [
+      "The audit is risk-based and control-led. For each approved risk the pack names the control the Rules require, the owner the Rules name, and a test that says what to obtain, what to compare and what a pass looks like.",
+      "Samples are drawn by recipe, not chosen by hand. The builder applies each recipe to the analytics files, ranks by exposure (largest value, window total, annualised estimate or ratio first), and verifies every sampled payment against its workbook row. Sample size follows the risk score: larger for the higher-rated risks, smaller below. General procurement is the default population; placements are left to a separate review because the auditor kept the placement risk out of scope.",
+      "Where two tests could pull the same payments, within a risk or across risks, the later test excludes the suppliers and payments an earlier test drew, so each sampled payment is vouched once. Document and enquiry tests carry a note saying what is examined instead of a payment sample, and some of them deliberately revisit the suppliers or windows an earlier test drew without pulling new payments.",
+      "Traceability is kept end to end, as the auditor asked at the gate: every risk cites its metric or past finding, every control and test cites a rule, and every sampled payment is tied to a test, a control and an approved risk."
+    ],
+    "limitations": [
+      "The population is the published payments only, so split-purchase and duplicate counts are lower bounds. Payees published as Redacted ({{$.population.excluded.redacted.rows}} rows) cannot be tested at supplier level and are excluded from supplier recipes.",
+      "The statutory procurement thresholds are not supplied by the auditor and stay null. Routes that start at the Threshold cannot be sampled, and tests that depend on which side of the Threshold a contract falls record both possible approval routes.",
+      "Contracts Finder holds only notices above its publication threshold, and the export may be incomplete for earlier years. A missing notice is a prompt to check the council's contract register, never evidence of off-contract spend.",
+      "The committee papers give audit titles and opinions only. The strategic risk register is exempt, and the planned-audit list, agreed actions and finding details are not in the papers, so past findings cannot be matched to specific controls.",
+      "Open point for the auditor: the gate comments ask that the revised scope be confirmed to fit the declared audit budget. No audit budget or days allocation is declared in the inputs available to the planner, so the budget fit is left for the auditor to confirm before fieldwork."
+    ]
+  },
+  "risks": [
+    {
+      "id": "R-02",
+      "objective": "To confirm that requirements were aggregated and procured as a whole, through the competition and approval route for their total value, for general procurement payments during the period.",
+      "controls": [
+        {
+          "id": "C-02.1",
+          "control": "Requirements are not split or disaggregated to avoid the Procurement Legislation or the Rules; related purchases from one supplier are procured as one requirement.",
+          "cites": [
+            "rule:CPR-11"
+          ]
+        },
+        {
+          "id": "C-02.2",
+          "control": "Where the aggregate value of a requirement reaches the quotation band in App B, invitations to quote are sent via the Procurement Portal to at least three appropriate sources.",
+          "cites": [
+            "rule:CPR-67",
+            "rule:CPR-69"
+          ]
+        },
+        {
+          "id": "C-02.3",
+          "control": "The award of the aggregate requirement is approved by the approver App A sets for its total value before the contract is awarded.",
+          "cites": [
+            "rule:CPR-05",
+            "rule:CPR-62",
+            "rule:CPR-63"
+          ],
+          "owner": "approver set out in Appendix A"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-02.1",
+          "control": "C-02.1",
+          "step": "For each sampled window (one window per supplier, largest window total first), obtain the purchase orders, invoices and narratives for every payment in the window's row_ids, vouching the drawn transactions in detail; compare the goods or services, the requisitioning officer and the dates to decide whether the payments form one requirement. Pass if the payments relate to genuinely separate requirements, or if they were procured as one requirement under a single quote, tender or call-off.",
+          "evidence": "Purchase orders, invoices and requisitions for every payment in each sampled window's row_ids (the drawn transactions are the vouched items); the contract or call-off record for the supplier.",
+          "cites": [
+            "rule:CPR-11",
+            "metric:$.tests.split_purchases.general_procurement.windows"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "split-purchases-windows.csv",
+            "where": {
+              "dominant_tag": "general_procurement"
+            },
+            "ids_column": "row_ids",
+            "order_by": "window_total",
+            "descending": true,
+            "n": 10,
+            "per_group_n": 3,
+            "distinct_by": "supplier_norm"
+          },
+          "pbc": [
+            "purchase orders and invoices for the sampled payments",
+            "requisition records for the sampled payments",
+            "contract register entry for each sampled supplier"
+          ]
+        },
+        {
+          "id": "T-02.2",
+          "control": "C-02.2",
+          "step": "For each window drawn in T-02.1 that T-02.1 judged to be one requirement, obtain the quotation record; compare the number of sources invited through the Portal with the App B route for the window's aggregate value. Pass if at least three appropriate sources were invited via the Portal, or a valid waiver covers the purchase. A waiver counts only if it was sought in advance and granted by the Monitoring Officer and/or the chief finance officer as CPR-21 requires, approved at the route for the value band (both possible routes are recorded while the Threshold is null), and backed by a written exception report to the relevant board in advance.",
+          "evidence": "Procurement Portal invitation log, quotes received and the evaluation record for each window judged to be one requirement.",
+          "cites": [
+            "rule:CPR-67",
+            "rule:CPR-69",
+            "rule:CPR-21",
+            "rule:CPR-22",
+            "rule:CPR-23",
+            "rule:CPR-24",
+            "rule:CPR-27",
+            "metric:$.tests.split_purchases.t_25000.general_procurement_windows"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Examines the procurement record of the windows already drawn in T-02.1; no further payments are pulled."
+          },
+          "pbc": [
+            "Procurement Portal invitation log for the sampled windows",
+            "quotes or tender record for the sampled windows",
+            "waiver or exception report and its approval, where one is relied on"
+          ]
+        },
+        {
+          "id": "T-02.3",
+          "control": "C-02.3",
+          "step": "For each window drawn in T-02.1 that T-02.1 judged to be one requirement, identify the App A band of its aggregate value and obtain the award approval; compare the approver and date with App A. Pass if the approver App A names for that band approved the award before it was made.",
+          "evidence": "Delegated-decision record, board report or Key Decision record for each window judged to be one requirement.",
+          "cites": [
+            "rule:CPR-05",
+            "rule:CPR-62",
+            "rule:CPR-63",
+            "metric:$.tests.split_purchases.t_500000.general_procurement_windows"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Examines the award approval of the windows already drawn in T-02.1; no further payments are pulled."
+          },
+          "pbc": [
+            "delegated-decision record for each sampled window",
+            "board report approving the award, where App A requires one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-01",
+      "objective": "To confirm that the quotation and tender procedures the Rules require operated for general procurement payments falling just below the quotation and tender thresholds during the period.",
+      "controls": [
+        {
+          "id": "C-01.1",
+          "control": "Requirements valued in the App B quotation band are put to at least three appropriate sources via the Procurement Portal (goods and services, or works, concession and light touch), with a contract notice published on the CDP.",
+          "cites": [
+            "rule:CPR-67",
+            "rule:CPR-69",
+            "rule:CPR-68",
+            "rule:CPR-70"
+          ]
+        },
+        {
+          "id": "C-01.2",
+          "control": "Requirements whose total value is in App B row A are supported by at least one quote from an appropriate source.",
+          "cites": [
+            "rule:CPR-66"
+          ]
+        },
+        {
+          "id": "C-01.3",
+          "control": "Quotes and tenders are evaluated against criteria notified in advance, the award goes to the most advantageous offer, and the evaluation and award documentation is kept.",
+          "cites": [
+            "rule:CPR-16",
+            "rule:CPR-18",
+            "rule:CPR-34"
+          ],
+          "owner": "relevant Service Director"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-01.1",
+          "control": "C-01.1",
+          "step": "For each sampled payment just below the quotation band, obtain the purchase order and the requirement's total value; compare the total with the App B bands. Pass if the requirement's total is genuinely below the band, or if the Portal log shows at least three appropriate sources invited (App B row B1 for goods and services, row B2 for works) and a CDP notice was published, or a valid waiver covers the purchase. A waiver counts only if it was sought in advance and granted by the Monitoring Officer and/or the chief finance officer as CPR-21 requires, approved at the route for the value band (both possible routes are recorded while the Threshold is null), and backed by a written exception report to the relevant board in advance.",
+          "evidence": "Purchase order, quote record, Procurement Portal invitation log and CDP notice for the requirement behind each sampled payment; any waiver and its approvals.",
+          "cites": [
+            "rule:CPR-67",
+            "rule:CPR-69",
+            "rule:CPR-68",
+            "rule:CPR-70",
+            "rule:CPR-21",
+            "rule:CPR-22",
+            "rule:CPR-23",
+            "rule:CPR-24",
+            "rule:CPR-27",
+            "metric:$.tests.threshold_clustering.t_25000.tag_split.general_procurement"
+          ],
+          "sample": {
+            "kind": "rows",
+            "source": "threshold-clustering.csv",
+            "where": {
+              "threshold": 25000.0,
+              "tag": "general_procurement"
+            },
+            "order_by": "Net amount",
+            "descending": true,
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-02.1"
+            ]
+          },
+          "pbc": [
+            "purchase orders and invoices for the sampled payments",
+            "Procurement Portal invitation log for the related requirement",
+            "quotes or tender record for the related requirement",
+            "contract notice for the related requirement",
+            "waiver or exception report and its approval, where one is relied on"
+          ]
+        },
+        {
+          "id": "T-01.2",
+          "control": "C-01.2",
+          "step": "For each sampled payment just below the lowest quotation threshold, obtain the purchase order and any related orders for the same requirement; compare the requirement's total value with App B row A. Pass if the total is below row A, or if at least one quote from an appropriate source is on file.",
+          "evidence": "Purchase orders, related orders for the same requirement, and the quote on file.",
+          "cites": [
+            "rule:CPR-66",
+            "metric:$.tests.threshold_clustering.t_1000.tag_split.general_procurement"
+          ],
+          "sample": {
+            "kind": "rows",
+            "source": "threshold-clustering.csv",
+            "where": {
+              "threshold": 1000.0,
+              "tag": "general_procurement"
+            },
+            "order_by": "Net amount",
+            "descending": true,
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-02.1",
+              "T-01.1"
+            ]
+          },
+          "pbc": [
+            "purchase orders and invoices for the sampled payments",
+            "quote obtained for the related requirement"
+          ]
+        },
+        {
+          "id": "T-01.3",
+          "control": "C-01.3",
+          "step": "For each requirement drawn in T-01.1 or T-01.2 for which quotes or tenders were sought, obtain the retained procurement documentation; compare the criteria applied with those notified to bidders and the award with the evaluation outcome. Pass if the documentation is kept, the criteria were notified in advance and the award went to the most advantageous offer as evaluated.",
+          "evidence": "Invitation documents stating the criteria, evaluation scoring and the award record.",
+          "cites": [
+            "rule:CPR-16",
+            "rule:CPR-18",
+            "rule:CPR-34"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Examines the evaluation and award records of the requirements already drawn in T-01.1 and T-01.2; no further payments are pulled."
+          },
+          "pbc": [
+            "evaluation criteria issued with the invitation",
+            "evaluation scoring record",
+            "award decision record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-06",
+      "objective": "To confirm that each general procurement payment in the period was made against one valid, undisputed invoice, and that candidate duplicate payments are detected and recovered.",
+      "controls": [
+        {
+          "id": "C-06.1",
+          "control": "Accounts payable prevents and detects duplicate payments, pays each valid, undisputed invoice once, and recovers any duplicate found. The Rules name no owner for this accounts payable control; they bear only on the valid, undisputed invoice element.",
+          "cites": [
+            "rule:CPR-42",
+            "history:AUD-15",
+            "metric:$.tests.duplicates.same_timestamp.general_procurement_groups"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-06.1",
+          "control": "C-06.1",
+          "step": "For each sampled same-time candidate group, obtain the invoice behind every payment; compare invoice numbers, dates, amounts and the goods or services. Pass if each payment matches a separate valid invoice, or the duplicate was detected and recovered (credit note or refund on file).",
+          "evidence": "Invoices, remittances and any credit notes or refunds for the sampled payments; the accounts payable duplicate-check report.",
+          "cites": [
+            "rule:CPR-42",
+            "metric:$.tests.duplicates.same_timestamp.general_procurement_groups",
+            "history:AUD-15"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "duplicates-groups.csv",
+            "where": {
+              "tier": "same_timestamp",
+              "tag": "general_procurement"
+            },
+            "ids_column": "row_ids",
+            "order_by": "amount",
+            "descending": true,
+            "n": 10,
+            "per_group_n": 3,
+            "exclude_drawn_in": [
+              "T-02.1",
+              "T-01.1",
+              "T-01.2"
+            ]
+          },
+          "pbc": [
+            "purchase orders and invoices for the sampled payments",
+            "credit notes or refund records for any recovered duplicate",
+            "accounts payable duplicate-check report for the period"
+          ]
+        },
+        {
+          "id": "T-06.2",
+          "control": "C-06.1",
+          "step": "For each sampled different-time candidate group, obtain the invoice behind every payment; compare invoice numbers, dates, amounts and service periods. Pass if each payment matches a separate valid invoice for a distinct delivery or period, or the duplicate was detected and recovered.",
+          "evidence": "Invoices, remittances and any credit notes or refunds for the sampled payments.",
+          "cites": [
+            "rule:CPR-42",
+            "metric:$.tests.duplicates.different_time.general_procurement_groups"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "duplicates-groups.csv",
+            "where": {
+              "tier": "different_time",
+              "tag": "general_procurement"
+            },
+            "ids_column": "row_ids",
+            "order_by": "amount",
+            "descending": true,
+            "n": 10,
+            "per_group_n": 3,
+            "exclude_drawn_in": [
+              "T-02.1",
+              "T-01.1",
+              "T-01.2",
+              "T-06.1"
+            ]
+          },
+          "pbc": [
+            "purchase orders and invoices for the sampled payments",
+            "credit notes or refund records for any recovered duplicate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-03",
+      "objective": "To confirm that the contracts behind spend with high-value general procurement suppliers were recorded on the council's contract register and advertised as the Rules require during the period.",
+      "controls": [
+        {
+          "id": "C-03.1",
+          "control": "Every contract award is notified to the Service Lead for Commissioning and Procurement and recorded on the Council Contract Register.",
+          "cites": [
+            "rule:CPR-37"
+          ]
+        },
+        {
+          "id": "C-03.2",
+          "control": "A contract notice is published on the CDP for awards in the bands that require one, approved and issued by the Service Lead for Procurement and Commissioning.",
+          "cites": [
+            "rule:CPR-68",
+            "rule:CPR-70",
+            "rule:CPR-10"
+          ],
+          "owner": "Service Lead for Procurement and Commissioning or their delegate"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-03.1",
+          "control": "C-03.1",
+          "step": "For each sampled supplier, obtain the council's contract register entry covering the sampled payments; compare the supplier, the service and the contract dates with the payments. Pass if a register entry covers the payments, or a recorded framework call-off (with the Monitoring Officer's prior written approval where App C row C requires it) or exemption explains the absence of a council notice. Apply the same step, with no further payments pulled, to the suppliers drawn in T-02.1 that have no matching notice in the analytics, so the largest unmatched suppliers excluded from this sample still have their register entry tested.",
+          "evidence": "Council contract register entries, framework call-off records and the award record for each sampled supplier.",
+          "cites": [
+            "rule:CPR-37",
+            "rule:CPR-75",
+            "metric:$.tests.off_contract.no_notice_found_general_procurement"
+          ],
+          "sample": {
+            "kind": "suppliers",
+            "source": "high-value-suppliers.csv",
+            "where": {
+              "match_class": "none",
+              "dominant_tag": "general_procurement"
+            },
+            "order_by": "annualised_estimate",
+            "descending": true,
+            "n": 10,
+            "per_group_n": 2,
+            "exclude_drawn_in": [
+              "T-02.1",
+              "T-01.1",
+              "T-01.2",
+              "T-06.1",
+              "T-06.2"
+            ]
+          },
+          "pbc": [
+            "contract register entry for each sampled supplier",
+            "framework call-off or exemption record, where one is relied on",
+            "purchase orders and invoices for the sampled payments"
+          ]
+        },
+        {
+          "id": "T-03.2",
+          "control": "C-03.2",
+          "step": "For each supplier drawn in T-03.1, and each unmatched supplier brought into T-03.1 from T-02.1, whose contract falls in a band that requires a notice, obtain the CDP or Contracts Finder notice and its approval; compare the notice with the register entry. Pass if a notice was published and approved by the Service Lead, or the route used did not require one.",
+          "evidence": "Published contract notice, its approval record and the procurement route recorded for the contract.",
+          "cites": [
+            "rule:CPR-68",
+            "rule:CPR-70",
+            "rule:CPR-10",
+            "metric:$.tests.off_contract.suppliers_tested"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Examines the notices for the suppliers drawn in T-03.1 and the unmatched suppliers brought in from T-02.1; no further payments are pulled."
+          },
+          "pbc": [
+            "contract notice for each sampled supplier's contract",
+            "notice approval by the Service Lead for Procurement and Commissioning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-04",
+      "objective": "To confirm that spend with suppliers whose matched notices had all ended before the period was covered by an approved extension or a replacement award.",
+      "controls": [
+        {
+          "id": "C-04.1",
+          "control": "Any extension of an existing contract that provides for it is approved by the S151 Officer before the extended term begins.",
+          "cites": [
+            "rule:CPR-76"
+          ],
+          "owner": "S151 Officer"
+        },
+        {
+          "id": "C-04.2",
+          "control": "A replacement award is notified and recorded on the Council Contract Register before spend continues under it.",
+          "cites": [
+            "rule:CPR-37"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-04.1",
+          "control": "C-04.1",
+          "step": "For each sampled supplier, obtain the contract, any extension and its approval; compare the extended term with the payment dates. Pass if an S151-approved extension covers the payment dates. Apply the same step, with no further payments pulled, to every supplier in expired-notice-spend.csv that an earlier test already drew, so every supplier in this population has its extension approval tested.",
+          "evidence": "Original contract, extension letter and the S151 Officer's approval.",
+          "cites": [
+            "rule:CPR-76",
+            "metric:$.tests.expired_notice_spend.suppliers"
+          ],
+          "sample": {
+            "kind": "suppliers",
+            "source": "expired-notice-spend.csv",
+            "where": {
+              "dominant_tag": "general_procurement"
+            },
+            "order_by": "annualised_estimate",
+            "descending": true,
+            "n": 10,
+            "per_group_n": 2,
+            "exclude_drawn_in": [
+              "T-02.1",
+              "T-01.1",
+              "T-01.2",
+              "T-06.1",
+              "T-06.2",
+              "T-03.1"
+            ]
+          },
+          "pbc": [
+            "contract and any extension for each sampled supplier",
+            "S151 Officer approval of the extension",
+            "purchase orders and invoices for the sampled payments"
+          ]
+        },
+        {
+          "id": "T-04.2",
+          "control": "C-04.2",
+          "step": "For each supplier drawn in T-04.1, or brought into T-04.1 from earlier tests, that has no approved extension, obtain the contract register for a replacement award; compare its start date with the payment dates. Pass if a replacement award on the register covers the payment dates.",
+          "evidence": "Contract register entry and award record for any replacement contract.",
+          "cites": [
+            "rule:CPR-37"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Examines the register for the suppliers drawn in T-04.1 and those brought in from earlier tests; no further payments are pulled."
+          },
+          "pbc": [
+            "contract register entry for any replacement award",
+            "award decision record for the replacement contract"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-05",
+      "objective": "To confirm that spend running above the awarded contract value was covered by a variation approved in advance, and that the award values on the register are current.",
+      "controls": [
+        {
+          "id": "C-05.1",
+          "control": "A variation of scope of a contract below the Threshold has prior written approval from the Monitoring Officer and S151 Officer.",
+          "cites": [
+            "rule:CPR-77"
+          ],
+          "owner": "Monitoring Officer and S151 Officer"
+        },
+        {
+          "id": "C-05.2",
+          "control": "A variation of a contract above the Threshold is approved by the relevant board after an extension report recommended by the Monitoring Officer and S151 Officer.",
+          "cites": [
+            "rule:CPR-78"
+          ],
+          "owner": "relevant board, on recommendation from Monitoring Officer and S151 Officer"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-05.1",
+          "control": "C-05.1",
+          "step": "For each sampled supplier, obtain the contract, its awarded value and any variation; compare the cumulative spend and the variation dates with the award. Pass if a variation with prior written Monitoring Officer and S151 Officer approval covers the spend above the award, or the register's award value is shown to be out of date and is corrected. Apply the same step, with no further payments pulled, to every flagged supplier in spend-vs-award.csv that an earlier test already drew, so every flagged supplier has its variation approval tested. The source file carries no tag column, so this sample is not filtered to general procurement; flagged contracts of any type are drawn.",
+          "evidence": "Contract, award value, variation records and their approvals; the contract register entry.",
+          "cites": [
+            "rule:CPR-77",
+            "metric:$.tests.spend_vs_award.flagged"
+          ],
+          "sample": {
+            "kind": "suppliers",
+            "source": "spend-vs-award.csv",
+            "where": {
+              "flag": "True"
+            },
+            "order_by": "ratio",
+            "descending": true,
+            "n": 10,
+            "per_group_n": 2,
+            "exclude_drawn_in": [
+              "T-02.1",
+              "T-01.1",
+              "T-01.2",
+              "T-06.1",
+              "T-06.2",
+              "T-03.1",
+              "T-04.1"
+            ]
+          },
+          "pbc": [
+            "contract and variation records for each sampled supplier",
+            "Monitoring Officer and S151 Officer approval of the variation",
+            "purchase orders and invoices for the sampled payments"
+          ]
+        },
+        {
+          "id": "T-05.2",
+          "control": "C-05.2",
+          "step": "For each supplier drawn in T-05.1, or brought into T-05.1 from earlier tests, whose contract may exceed the Threshold, obtain the board report and minutes approving the variation; compare the approval date with the date spend passed the award. Because the Threshold is not supplied, record both possible routes. Pass if the board approved the variation on an extension report before the spend exceeded the award.",
+          "evidence": "Extension report, board minutes and the Monitoring Officer and S151 Officer recommendation.",
+          "cites": [
+            "rule:CPR-78"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Examines board approvals for the suppliers drawn in T-05.1 and the flagged suppliers brought in from earlier tests; no further payments are pulled."
+          },
+          "pbc": [
+            "extension report and board minutes approving the variation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-09",
+      "objective": "To confirm that the largest general procurement awards were approved at the App A band their value requires, including the Key Decision and Executive approvals, before award.",
+      "controls": [
+        {
+          "id": "C-09.1",
+          "control": "An award in App A row 3 is taken as a Key Decision by the relevant Service Director in consultation with the Portfolio Holder, with a written report approved by the board and Call-In and Forward Plan followed.",
+          "cites": [
+            "rule:CPR-04",
+            "rule:CPR-64"
+          ],
+          "owner": "relevant Service Director in consultation with the relevant Portfolio Holder (Key Decision)"
+        },
+        {
+          "id": "C-09.2",
+          "control": "An award in App A row 4 is approved by the Executive.",
+          "cites": [
+            "rule:CPR-65"
+          ],
+          "owner": "Executive"
+        },
+        {
+          "id": "C-09.3",
+          "control": "Every contract rests on a decision of the Council, the Executive or a decision maker within the Scheme of Delegation, obtained under Appendix A before award.",
+          "cites": [
+            "rule:CPR-02",
+            "rule:CPR-05"
+          ],
+          "owner": "the Council, the Executive, or a decision maker within the Council’s Scheme of Delegation"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-09.1",
+          "control": "C-09.1",
+          "step": "For each sampled supplier, obtain the contract and its total value and identify its App A band; for row 3 awards obtain the Key Decision record, the board report and the Forward Plan entry. Pass if the Key Decision was taken by the named approver, in consultation with the Portfolio Holder, before award. Apply the same step, with no further payments pulled, to the suppliers already drawn in T-03.1 and to the windows drawn in T-02.1 whose total may fall in App A row 3 or above, so the largest general procurement spend is tested for its App A approval as well as its register entry.",
+          "evidence": "Contract and total value, Key Decision record, board report and Forward Plan entry.",
+          "cites": [
+            "rule:CPR-64",
+            "rule:CPR-04",
+            "metric:$.tests.threshold_clustering.t_500000.payments",
+            "metric:$.tests.split_purchases.t_500000.general_procurement_windows"
+          ],
+          "sample": {
+            "kind": "suppliers",
+            "source": "high-value-suppliers.csv",
+            "where": {
+              "match_class": [
+                "exact",
+                "near_contain",
+                "near_ratio"
+              ],
+              "dominant_tag": "general_procurement"
+            },
+            "order_by": "annualised_estimate",
+            "descending": true,
+            "n": 5,
+            "per_group_n": 2,
+            "exclude_drawn_in": [
+              "T-02.1",
+              "T-01.1",
+              "T-01.2",
+              "T-06.1",
+              "T-06.2",
+              "T-03.1",
+              "T-04.1",
+              "T-05.1"
+            ]
+          },
+          "pbc": [
+            "contract and total contract value for each sampled supplier",
+            "Key Decision record and Forward Plan entry",
+            "board report approving the award",
+            "purchase orders and invoices for the sampled payments"
+          ]
+        },
+        {
+          "id": "T-09.2",
+          "control": "C-09.2",
+          "step": "For each supplier drawn in T-09.1, and each supplier or window brought into T-09.1 from T-03.1 and T-02.1, whose contract falls in App A row 4, obtain the Executive minute approving the award; compare its date with the award date. Pass if the Executive approved the award before it was made.",
+          "evidence": "Executive minutes and the award record.",
+          "cites": [
+            "rule:CPR-65"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Examines Executive approvals for the suppliers drawn in T-09.1 and those brought in from T-03.1 and T-02.1; no further payments are pulled."
+          },
+          "pbc": [
+            "Executive minute approving the award"
+          ]
+        },
+        {
+          "id": "T-09.3",
+          "control": "C-09.3",
+          "step": "For each supplier drawn in T-09.1, and each supplier or window brought into T-09.1 from T-03.1 and T-02.1, obtain the delegated-decision record behind the contract; compare the decision maker with the Scheme of Delegation and Appendix A. Pass if the decision maker had authority for the contract value and decided before award.",
+          "evidence": "Delegated-decision record and the Scheme of Delegation.",
+          "cites": [
+            "rule:CPR-02",
+            "rule:CPR-05"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Examines the decision records for the suppliers drawn in T-09.1 and those brought in from T-03.1 and T-02.1; no further payments are pulled."
+          },
+          "pbc": [
+            "delegated-decision record for each sampled contract",
+            "Scheme of Delegation in force during the period"
+          ]
+        }
+      ]
+    }
+  ],
+  "rules_not_tested": [
+    {
+      "reason": "Statutory procurement thresholds not supplied by the auditor (they stay null), so routes and duties that start at the Threshold cannot be identified or sampled from the payments",
+      "rule_ids": [
+        "CPR-01",
+        "CPR-08",
+        "CPR-09",
+        "CPR-12",
+        "CPR-17",
+        "CPR-32",
+        "CPR-33",
+        "CPR-72",
+        "CPR-80"
+      ]
+    },
+    {
+      "reason": "Remaining waiver and exception requirements (discretionary exceptions, the general documentation and approval conditions): the auditor kept the waivers risk out of scope at the gate; tests here check a waiver's grant, value-band approval and advance report only where one is relied on",
+      "rule_ids": [
+        "CPR-20",
+        "CPR-25",
+        "CPR-28",
+        "CPR-29"
+      ]
+    },
+    {
+      "reason": "Tender administration and supplier vetting on the e-tendering system are not observable in published payment data and no approved risk rests on them",
+      "rule_ids": [
+        "CPR-07",
+        "CPR-13",
+        "CPR-14",
+        "CPR-15"
+      ]
+    },
+    {
+      "reason": "Contract drafting clauses, insurance, bonds and contract risk assessment: tested in a contract management audit, not this procurement audit",
+      "rule_ids": [
+        "CPR-35",
+        "CPR-38",
+        "CPR-39",
+        "CPR-40",
+        "CPR-41",
+        "CPR-43",
+        "CPR-44",
+        "CPR-45",
+        "CPR-46",
+        "CPR-47",
+        "CPR-48",
+        "CPR-49",
+        "CPR-50",
+        "CPR-51",
+        "CPR-52",
+        "CPR-53",
+        "CPR-54"
+      ]
+    },
+    {
+      "reason": "Sealing, signature, document custody and Counsel: governance controls outside this procurement audit's scope",
+      "rule_ids": [
+        "CPR-36",
+        "CPR-55",
+        "CPR-56",
+        "CPR-57",
+        "CPR-58",
+        "CPR-59",
+        "CPR-60",
+        "CPR-61"
+      ]
+    },
+    {
+      "reason": "Budgetary provision and monthly board reporting: finance and governance controls that no approved risk rests on and that payment data cannot test",
+      "rule_ids": [
+        "CPR-03",
+        "CPR-06"
+      ]
+    },
+    {
+      "reason": "Purchasing Scheme advice, PSR and statutory exclusion routes are not identifiable in published payment data or the notice export",
+      "rule_ids": [
+        "CPR-30",
+        "CPR-31",
+        "CPR-73",
+        "CPR-74"
+      ]
+    }
+  ]
+}

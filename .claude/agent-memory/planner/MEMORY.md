@@ -2,3 +2,5 @@
 
 How-to lessons this agent keeps between runs: input quirks, pitfalls and their fixes, method notes the auditor gave.
 Never figures, supplier names, findings or ratings (SPEC.md §19). Keep under 150 lines.
+
+- [Builder pitfalls](builder-pitfalls.md) — rule coverage counting, exclude_drawn_in drops suppliers, where matching, tagless sources

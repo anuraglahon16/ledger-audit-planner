@@ -94,25 +94,152 @@ def load():
 #   3. A risk is approved when its Decision is approve or amend AND its rating's
 #      recommend_in_scope is not false.
 
+CLOSED = {"resolved", "declined", "for the auditor"}
+
+
+def section(text, heading):
+    """The lines of a Markdown section, from a '## <heading>' line to the next '## ' line."""
+    out, inside = [], False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            inside = line[3:].strip() == heading
+            continue
+        if inside:
+            out.append(line)
+    return "\n".join(out)
+
+
+def rule_refs(value):
+    """Every CPR id cited anywhere in a string, a list or a nested object, as [rule:ID] or "rule:ID"."""
+    found = set()
+    if isinstance(value, str):
+        found |= {ref.strip() for kind, ref in CITE.findall(value) if kind == "rule"}
+        found |= set(re.findall(r"(?<![\w-])rule:(CPR-\d+)", value))
+    elif isinstance(value, dict):
+        for v in value.values():
+            found |= rule_refs(v)
+    elif isinstance(value, list):
+        for v in value:
+            found |= rule_refs(v)
+    return found
+
+
 def check_rules_accounted(d, fails):
     """Check 1. Return (cited_rule_ids: set, not_tested: dict rule_id -> reason)."""
-    raise NotImplementedError("TODO (YOU) #12: check_rules_accounted() in scripts/checks/check_trace.py")
+    cited = rule_refs(d["ratings"].get("risks", [])) | rule_refs(d["plan"].get("risks", []))
+    not_tested = {}
+    for grp in d["plan"].get("rules_not_tested") or []:
+        reason = str(grp.get("reason") or "").strip()
+        for rid in grp.get("rule_ids") or []:
+            not_tested[rid] = reason
+    if not d["rules"]:
+        fails.append("rules.json missing or holds no rules")
+    for rid in d["rules"]:
+        if rid in cited:
+            continue
+        if rid not in not_tested:
+            fails.append(f"rule {rid} is not cited by any risk, control or test and is not listed in rules_not_tested")
+        elif not not_tested[rid]:
+            fails.append(f"rule {rid} is listed in rules_not_tested without a reason")
+    for rid in not_tested:
+        if rid not in d["rules"]:
+            fails.append(f"rules_not_tested names {rid}, which is not in rules.json")
+    return cited, not_tested
 
 
 def check_scope(d, fails):
     """Check 2. Return (summary: dict risk_id -> {"label", "band", "scope"},
     decisions: dict risk_id -> {"decision", "comment"}, approved: list, planned: dict)."""
-    raise NotImplementedError("TODO (YOU) #12: check_scope() in scripts/checks/check_trace.py")
+    summary = {}
+    for c in table_rows(section(d["register"], "Summary")):
+        if len(c) >= 9:
+            summary[c[0]] = {"title": c[1], "label": c[5], "band": c[6], "scope": c[8]}
+    if not summary:
+        fails.append("risk-register.md missing or has no Summary table")
+    decisions = {}
+    for c in table_rows(section(d["comments"], "Decisions")):
+        if len(c) >= 6:
+            decisions[c[0]] = {"decision": c[4].strip().lower(), "comment": "|".join(c[5:]).strip()}
+    if not decisions:
+        fails.append("auditor-comments.md missing or has no Decisions table")
+    in_scope_rating = {r.get("id"): r.get("recommend_in_scope", True) is not False
+                       for r in d["ratings"].get("risks", [])}
+
+    for rid in summary:
+        dec = decisions.get(rid, {}).get("decision", "")
+        if not dec:
+            fails.append(f"{rid} is in the register but has no auditor decision")
+        elif dec not in ("approve", "amend", "reject"):
+            fails.append(f"{rid} has decision {dec!r}, not approve, amend or reject")
+    approved = [rid for rid in summary
+                if decisions.get(rid, {}).get("decision") in ("approve", "amend") and in_scope_rating.get(rid, False)]
+
+    planned = {r.get("id"): r for r in d["plan"].get("risks", []) if r.get("id")}
+    for rid in approved:
+        r = planned.get(rid)
+        if not r:
+            fails.append(f"{rid} is approved and in scope but is not planned in audit-plan.json")
+            continue
+        controls = [c.get("id") for c in r.get("controls") or []]
+        tested = {t.get("control") for t in r.get("tests") or []}
+        if not controls:
+            fails.append(f"{rid} is planned with no control")
+        if not r.get("tests"):
+            fails.append(f"{rid} is planned with no test")
+        for cid in controls:
+            if cid not in tested:
+                fails.append(f"{rid}: control {cid} has no test")
+        for t in r.get("tests") or []:
+            if t.get("control") not in controls:
+                fails.append(f"{rid}: test {t.get('id')} refers to control {t.get('control')}, which is not defined for this risk")
+        if not re.search(rf"^\|\s*{re.escape(rid)}:", d["matrix"], re.M):
+            fails.append(f"{rid} is approved and in scope but missing from risk-control-matrix.md")
+        if not re.search(rf"^##\s+{re.escape(rid)}:", d["program"], re.M):
+            fails.append(f"{rid} is approved and in scope but missing from audit-program.md")
+    for rid in planned:
+        if rid not in approved:
+            fails.append(f"{rid} is planned but is not an approved, in-scope risk")
+    return summary, decisions, approved, planned
 
 
 def check_high_risks(d, summary, decisions, approved, fails):
     """Check 3. Returns nothing."""
-    raise NotImplementedError("TODO (YOU) #12: check_high_risks() in scripts/checks/check_trace.py")
+    m = re.search(r"\*\*Not in scope\*\*(.*?)(?=^## |\Z)", d["memo"], re.S | re.M)
+    not_in_scope = m.group(1) if m else ""
+    for rid, v in summary.items():
+        if v["label"].strip().lower() not in HIGH or rid in approved:
+            continue
+        dec = decisions.get(rid, {})
+        if dec.get("decision") == "reject" and dec.get("comment"):
+            continue
+        if re.search(rf"^-\s*{re.escape(rid)}:\s*.+?:\s*\S", not_in_scope, re.M):
+            continue
+        fails.append(f"{rid} is rated {v['label']} but is not in scope, not rejected with a comment, "
+                     f"and not explained under **Not in scope** in planning-memo.md")
 
 
 def check_challenges(d, fails):
     """Check 4. Return (n_challenges: int, open_rows: list of challenge numbers)."""
-    raise NotImplementedError("TODO (YOU) #12: check_challenges() in scripts/checks/check_trace.py")
+    path = d["challenges_path"]
+    if not path.exists():
+        fails.append("challenges.md missing")
+        return 0, []
+    rows = table_rows(read(path), r"\d+")
+    if not rows:
+        fails.append("challenges.md has no challenge rows")
+    open_rows = []
+    for c in rows:
+        if len(c) < 8:
+            fails.append(f"challenge #{c[0]}: row has {len(c)} cells, expected 8 (# | Type | Risk | Challenge | Evidence | Ask | Response | Status)")
+            open_rows.append(c[0])
+            continue
+        if not EVIDENCE.search(c[4]):
+            fails.append(f"challenge #{c[0]}: Evidence cites no rule, metric path, history, test or control ID")
+        status = c[7].strip().strip("*_`").lower()
+        if status not in CLOSED:
+            open_rows.append(c[0])
+            fails.append(f"challenge #{c[0]}: status is {status or 'blank'!r}, not resolved, declined or for the auditor")
+    return len(rows), open_rows
 
 
 # Provided: orchestration and the output format ---------------------------------

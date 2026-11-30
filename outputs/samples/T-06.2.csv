@@ -1,0 +1,24 @@
+test,item,group,row_id,source_file,sheet_row,pay_date,supplier,amount,service,narrative
+T-06.2,1,D00593,Over500_2026_P02_-_published.xlsx:2160,Over500_2026_P02_-_published.xlsx,2160,2026-05-12,TWO SAINTS LTD,27147.69,Development & Housing,Private Contractors
+T-06.2,1,D00593,Over500_2026_P02_-_published.xlsx:2161,Over500_2026_P02_-_published.xlsx,2161,2026-05-13,TWO SAINTS LTD,27147.69,Development & Housing,Private Contractors
+T-06.2,2,D00481,Over500_2026_P02_-_published.xlsx:8,Over500_2026_P02_-_published.xlsx,8,2026-05-13,Pavillion Publishing and Media Ltd,9084.6,Adult Social Care,Training
+T-06.2,2,D00481,Over500_2026_P02_-_published.xlsx:643,Over500_2026_P02_-_published.xlsx,643,2026-05-14,Pavillion Publishing and Media Ltd,9084.6,Executive Director People - Children's Services,Subscriptions
+T-06.2,3,D00165,Over500_2026_P04_-_published.xlsx:259,Over500_2026_P04_-_published.xlsx,259,2026-07-13,BROADWAY CARS,5330.0,Education & SEND,Transport Hire
+T-06.2,3,D00165,Over500_2026_P04_-_published.xlsx:264,Over500_2026_P04_-_published.xlsx,264,2026-07-13,BROADWAY CARS,5330.0,Education & SEND,Transport Hire
+T-06.2,3,D00165,Over500_2026_P04_-_published.xlsx:474,Over500_2026_P04_-_published.xlsx,474,2026-07-13,BROADWAY CARS,5330.0,Education & SEND,Transport Hire
+T-06.2,4,D00412,Over500_2026_P03_-_published.xlsx:459,Over500_2026_P03_-_published.xlsx,459,2026-06-25,LOCAL GOVERNMENT PROPERTY CONSULTANTS (LGPC),4925.0,"Finance, Property & Procurement",Professional Fees
+T-06.2,4,D00412,Over500_2026_P03_-_published.xlsx:467,Over500_2026_P03_-_published.xlsx,467,2026-06-25,LOCAL GOVERNMENT PROPERTY CONSULTANTS (LGPC),4925.0,"Finance, Property & Procurement",Professional Fees
+T-06.2,5,D00160,Over500_2026_P03_-_published.xlsx:427,Over500_2026_P03_-_published.xlsx,427,2026-06-17,BRITISH TELECOM,4364.06,"Transformation, Customer & ICT",Telephones
+T-06.2,5,D00160,Over500_2026_P03_-_published.xlsx:431,Over500_2026_P03_-_published.xlsx,431,2026-06-17,BRITISH TELECOM,4364.06,"Transformation, Customer & ICT",Telephones
+T-06.2,6,D00164,Over500_2026_P02_-_published.xlsx:412,Over500_2026_P02_-_published.xlsx,412,2026-05-27,BROADWAY CARS,3900.0,Education & SEND,Transport Hire
+T-06.2,6,D00164,Over500_2026_P02_-_published.xlsx:416,Over500_2026_P02_-_published.xlsx,416,2026-05-27,BROADWAY CARS,3900.0,Education & SEND,Transport Hire
+T-06.2,6,D00164,Over500_2026_P02_-_published.xlsx:418,Over500_2026_P02_-_published.xlsx,418,2026-05-27,BROADWAY CARS,3900.0,Education & SEND,Transport Hire
+T-06.2,7,D00163,Over500_2026_P02_-_published.xlsx:369,Over500_2026_P02_-_published.xlsx,369,2026-05-12,BROADWAY CARS,3640.0,Education & SEND,Transport Hire
+T-06.2,7,D00163,Over500_2026_P02_-_published.xlsx:372,Over500_2026_P02_-_published.xlsx,372,2026-05-12,BROADWAY CARS,3640.0,Education & SEND,Transport Hire
+T-06.2,7,D00163,Over500_2026_P02_-_published.xlsx:395,Over500_2026_P02_-_published.xlsx,395,2026-05-13,BROADWAY CARS,3640.0,Education & SEND,Transport Hire
+T-06.2,8,D00276,Over500_2026_P02_-_published.xlsx:202,Over500_2026_P02_-_published.xlsx,202,2026-05-06,CRESCENT SIGNS LTD,2300.0,Environment,Direct Transport Costs
+T-06.2,8,D00276,Over500_2026_P02_-_published.xlsx:203,Over500_2026_P02_-_published.xlsx,203,2026-05-13,CRESCENT SIGNS LTD,2300.0,Environment,Direct Transport Costs
+T-06.2,9,D00598,Over500_2026_P02_-_published.xlsx:233,Over500_2026_P02_-_published.xlsx,233,2026-05-05,Valley Cars,2004.0,Education & SEND,Transport Hire
+T-06.2,9,D00598,Over500_2026_P02_-_published.xlsx:234,Over500_2026_P02_-_published.xlsx,234,2026-05-06,Valley Cars,2004.0,Education & SEND,Transport Hire
+T-06.2,10,D00355,Over500_2026_P04_-_published.xlsx:128,Over500_2026_P04_-_published.xlsx,128,2026-07-28,Glen Cleaning Company Ltd,1533.99,Children's Social Care,Cleaning
+T-06.2,10,D00355,Over500_2026_P04_-_published.xlsx:129,Over500_2026_P04_-_published.xlsx,129,2026-07-28,Glen Cleaning Company Ltd,1533.99,Children's Social Care,Cleaning

@@ -1,0 +1,157 @@
+I've written `outputs/rules.json`: 87 testable rules and 79 excluded units. The verifier passes and the file matches the schema.
+
+## 1. Verifier
+
+```
+ALL CHECKS PASSED (87 rules, 79 excluded, 0 warning(s))
+```
+
+## 2. Counts and coverage
+
+| type | count |
+|---|---|
+| required-action | 44 |
+| approver | 26 |
+| threshold | 16 |
+| anti-avoidance | 1 |
+| **excluded** | **79** |
+
+**Coverage:** 163 units found, 163 accounted for, none in both lists. That is 141 numbered clauses, 15 table rows (Appendix A 1–4, Appendix B A–D, Appendix C A–F), 2 appendix intro sentences, 4 Appendix B footnotes and the Appendix C note. Three units each produce two rules:
+- **Appendix B row B1:** the award-procedure cell and the advertising cell.
+- **Appendix B row B2:** the same two cells.
+- **Appendix C row E:** the below-Threshold band and the above-Threshold band.
+
+I did not open `eval/skill/answer-key.csv`. The skill is scored against that file, so every classification comes from the PDF only.
+
+## 3. Parameters waiting for the auditor (all `value: null`)
+
+| key | defined by |
+|---|---|
+| `procurement_threshold_goods_services` | 1.4; App B note *** item 2; named in 3.5 and App B row B1 |
+| `procurement_threshold_works` | 1.4; App B note *** item 1 (works and concession) |
+| `procurement_threshold_light_touch` | 1.4; App B note *** item 3 |
+| `procurement_threshold_relevant` | "the relevant Threshold": whichever of the three applies to the contract (used in 6.10, 6.19, 7.4.1–2, 9.1, 11.11, App A rows 1–2, App B rows C–D, App C row E and the App C note) |
+
+Any test that depends on one of these is skipped until you supply its value with a source. I added the fourth key, `procurement_threshold_relevant`, myself. The skill suggested three, but many clauses say "the relevant Threshold" without naming a category, so I recorded that wording as written rather than guess which threshold each clause means.
+
+## 4. Rules
+
+| rule_id | clause | page | type | thresholds | approver |
+|---|---|---|---|---|---|
+| CPR-01 | 3.5 | 2 | threshold | >T:goods_services | – |
+| CPR-02 | 4.1 | 2 | approver | – | Council; Executive; Scheme of Delegation decision makers |
+| CPR-03 | 4.2 | 3 | required-action | – | Council |
+| CPR-04 | 4.3 | 3 | threshold | >500000 | Council |
+| CPR-05 | 4.4 | 3 | approver | – | – |
+| CPR-06 | 5.1.1 | 3 | threshold | >500 | – |
+| CPR-07 | 5.2 | 3 | threshold | >5000 | – |
+| CPR-08 | 5.2.1 | 3 | required-action | – | – |
+| CPR-09 | 5.3 | 3 | required-action | – | relevant board |
+| CPR-10 | 6.4 | 4 | required-action | – | – |
+| CPR-11 | 6.10 | 4 | threshold | >T:relevant | – |
+| CPR-12 | 6.11 | 4 | required-action | – | – |
+| CPR-13 | 6.13 | 4 | required-action | – | – |
+| CPR-14 | 6.14 | 4 | approver | – | Service Lead for Procurement and Commissioning or delegate |
+| CPR-15 | 6.16 | 5 | anti-avoidance | – | – |
+| CPR-16 | 6.19 | 5 | threshold | >T:relevant | – |
+| CPR-17 | 6.20 | 5 | required-action | – | – |
+| CPR-18 | 6.21 | 5 | required-action | – | Monitoring Officer |
+| CPR-19 | 6.22 | 5 | required-action | – | Procurement Officer |
+| CPR-20 | 6.24 | 5 | required-action | – | – |
+| CPR-21 | 6.25 | 6 | required-action | – | – |
+| CPR-22 | 6.26 | 6 | required-action | – | relevant Service Director |
+| CPR-23 | 7.2 | 6 | threshold | ≥25000 | – |
+| CPR-24 | 7.2.2 | 6 | approver | ≥25000 | relevant Executive Director and/or Chief Executive |
+| CPR-25 | 7.3 | 6 | approver | – | Monitoring Officer and/or S.151 Officer |
+| CPR-26 | 7.4.1 | 6 | approver | ≤T:relevant | S.151 Officer |
+| CPR-27 | 7.4.2 | 6 | approver | >T:relevant ≤500000 | S.151 Officer (consulting MO and Exec Director); relevant board |
+| CPR-28 | 7.4.3 | 6 | approver | >500000 | Executive (on S.151 Officer and MO recommendation); relevant board and Corporate Board |
+| CPR-29 | 7.5 | 6 | required-action | – | – |
+| CPR-30 | 7.5.1 | 6 | required-action | – | – |
+| CPR-31 | 7.5.2 | 6 | required-action | – | relevant board |
+| CPR-32 | 7.5.3 | 7 | approver | – | S.151 Officer |
+| CPR-33 | 7.5.4 | 7 | approver | – | – |
+| CPR-34 | 7.6 | 7 | required-action | – | – |
+| CPR-35 | 8.2 | 7 | required-action | – | – |
+| CPR-36 | 8.3 | 7 | required-action | – | – |
+| CPR-37 | 9.1 | 7 | threshold | >T:relevant | relevant Service Director |
+| CPR-38 | 9.2 | 7 | required-action | – | – |
+| CPR-39 | 9.3 | 8 | required-action | – | relevant Service Director |
+| CPR-40 | 10.2 | 8 | required-action | – | Monitoring Officer or delegated officer |
+| CPR-41 | 10.3 | 8 | required-action | – | Legal Services |
+| CPR-42 | 10.4 | 8 | required-action | – | relevant Service Director |
+| CPR-43 | 10.5 | 8 | required-action | – | Monitoring Officer or nominated officer |
+| CPR-44 | 10.6 | 8 | approver | – | Monitoring Officer or delegated officer |
+| CPR-45 | 10.7 | 8 | required-action | – | – |
+| CPR-46 | 10.7.7 | 8 | required-action | – | Service Directors |
+| CPR-47 | 10.7.9.1 | 8 | required-action | – | – |
+| CPR-48 | 10.7.9.2 | 8 | required-action | – | – |
+| CPR-49 | 10.7.10 | 9 | required-action | – | – |
+| CPR-50 | 11.1 | 9 | approver | – | Monitoring Officer and S.151 Officer or nominees |
+| CPR-51 | 11.3 | 9 | required-action | – | Legal Services |
+| CPR-52 | 11.4 | 9 | required-action | – | relevant Service Director |
+| CPR-53 | 11.4.1 | 9 | required-action | – | relevant Service Director |
+| CPR-54 | 11.4.2 | 9 | approver | – | Service Director for Finance and Property |
+| CPR-55 | 11.4.3 | 9 | required-action | – | relevant Service Director |
+| CPR-56–60 | 11.5, 11.5.1–11.5.4 | 9 | required-action | – | Service Director (with SD Finance and Property) |
+| CPR-61 | 11.6 | 9 | required-action | – | Monitoring Officer |
+| CPR-62 | 11.8 | 10 | approver | – | Monitoring Officer or designated officer |
+| CPR-63 | 11.9 | 10 | required-action | – | person attesting the sealing |
+| CPR-64 | 11.10 | 10 | required-action | – | – |
+| CPR-65 | 11.11 | 10 | threshold | >T:relevant | – |
+| CPR-66 | 11.12 | 10 | approver | – | Monitoring Officer or duly authorised officer |
+| CPR-67 | 11.13 | 10 | required-action | – | Monitoring Officer or designated officer |
+| CPR-68 | 11.14 | 10 | approver | – | Monitoring Officer (or nominated officer) |
+| CPR-69 | App A row 1 | 11 | approver | ≤T:relevant | Relevant Service Director (or nominees) |
+| CPR-70 | App A row 2 | 11 | approver | >T:relevant <500000 | Relevant Service Director (on S151 and MO recommendation); relevant board |
+| CPR-71 | App A row 3 | 11 | approver | >500000 <2500000 | Service Director with Portfolio Holder; relevant board |
+| CPR-72 | App A row 4 | 11 | approver | ≥2500000 | Executive |
+| CPR-73 | App B row A | 12 | threshold | >1000 <25000 | – |
+| CPR-74/75 | App B row B1 | 12 | threshold | ≥25000 <T:goods_services | – (award cell / CDP notice cell) |
+| CPR-76/77 | App B row B2 | 12 | threshold | ≥25000 <500000 | – (award cell / CDP notice cell) |
+| CPR-78 | App B row C | 12 | threshold | >500000 <T:relevant | – |
+| CPR-79 | App B row D | 12 | threshold | >T:relevant | – |
+| CPR-80 | App C row A | 14 | approver | – | Monitoring Officer; relevant board where applicable |
+| CPR-81 | App C row B | 14 | required-action | – | – |
+| CPR-82 | App C row C | 14 | approver | – | Monitoring Officer; relevant board where applicable |
+| CPR-83 | App C row D | 14 | approver | – | S151 Officer |
+| CPR-84 | App C row E | 14 | approver | <T:relevant | Monitoring Officer and S151 Officer |
+| CPR-85 | App C row E | 14 | approver | >T:relevant | relevant board |
+| CPR-86 | App C row F | 15 | required-action | – | Service Directors |
+| CPR-87 | App C note | 15 | approver | >T:relevant | relevant board |
+
+## 5. Notes recorded in the file
+
+- **Blank placeholders:** the page 1 heading reads "Part []", and App A row 3 refers to "Parts [] (CallIn) and [] (Forward Plan)".
+- **Section 5 numbering is irregular:** 5.1/5.1.1 and 5.2/5.2.1 are printed together before their text.
+- **"Should" in one place, "must" in another:**
+  - 6.8 says advertising "should" be on the Procurement Portal, while App B rows B1/B2 and clause 6.10 say "must".
+  - The advertising cells of App B rows C and D say "should", so they are not captured as rules.
+  - 10.1 says there "should" be written evidence of all purchases, while 10.2 says contracts "must" be in writing.
+  - 11.2 says the Service Director "should consider" a performance bond, while 11.3 and 11.4 impose "must" obligations.
+- **The £500,000 boundary:** 7.4.2 says "up to £500,000", but App A rows 2 and 3 (and App B rows B2 and C) say "less than" and "Above". A contract of exactly £500,000 falls in no row.
+- **App A row 4:** the value column says "£2.5million or more" but the cell says "in excess of £2.5million". The cell also contains a stray "Service Director / to award".
+- **App B row C** gives one band for works, concession and light-touch contracts, which have different thresholds.
+- **Number of thresholds:** 1.4 names four categories, while App B note *** names three.
+- **App C row E** refers to "an extension report" for a variation, and leaves a gap at exactly the Threshold.
+- **Garbled or incomplete wording** in App C row C, 7.4.2 and 11.5.3.
+- **6.2's order of precedence** would put intranet guidance (6.1.6) above the Constitution.
+- **No version or date** is printed. The only footer is `$3inav0bz.docx`.
+
+**Judgement calls you may want to review:**
+- Kept as rules:
+  - The Transparency Code items 5.1.1, 5.2 and 5.2.1. 5.1.1 adds a >£500 threshold to the spend analysis.
+  - 6.13 ("Care must be taken…").
+  - 8.2, a "may … provided advice sought" clause.
+  - The payment-clause items 10.7.9.1 and 10.7.9.2.
+- Excluded as principles or scope statements despite using "shall": 3.2, 3.4, 6.1 and 6.18.
+
+## 6. Three quotes to check against the PDF
+
+1. **Table row, page 12 (CPR-74, App B row B1):** "Invitations to quote must be sent via the Procurement Portal to at least three appropriate sources, including at least one SME* or VCSE* organisation and one local supplier ****(where appropriate and possible**)."
+2. **Threshold clause, page 6 (CPR-23, 7.2):** "Subject to 7.4 the requirement for the Council to conduct a competitive purchasing process, contracts with a value of more than £24,999.99, may be excepted or waived in the following circumstance:"
+3. **Approver clause, page 9 (CPR-50, 11.1):** "No relaxation of full indemnities releasing the Council from all liability whether provided by public liability insurance or other instrument shall be allowed unless authorised in writing by the Monitoring Officer and the S.151 Officer or their nominated officers."
+
+Files are in `/private/tmp/claude-501/-Users-anuraglahon-Downloads-ledger-audit-planner/77c2c843-3b7c-40f8-9a1e-6f8c231f599e/scratchpad/`:
+- `build_rules.py` is the script that writes `rules.json`. Rerun it with `.venv/bin/python <that path>/build_rules.py .` from the repo root.
+- `plain.txt` and `layout.txt` are the extracted text.

@@ -73,18 +73,30 @@ verifiers use.
 
 ## How the lead runs the team
 
-<!--
-TODO (YOU) #7: write the procedure THIS session (the team lead) follows when asked to run
-the agent team. Also enable agent teams in .claude/settings.json (SPEC.md §12).
-Requirements: SPEC.md §12 and contract/team-protocol.md. It must cover, in order:
-  1. the gate check before anyone is spawned, and what to do when it fails;
-  2. spawning the three teammates by name from .claude/agents/, each told the other two
-     names and that the gate is closed; who starts at once and who waits;
-  3. what the lead does while the team runs (answers questions; relays nothing it was not asked);
-  4. when to shut the teammates down (all three DONE messages);
-  5. the report to the human: under 300 words, what it contains, and that BLOCKED goes
-     back to the team, never to the auditor.
-Delete this comment when the section is written.
--->
+When asked to "run the agent team for the audit planning pack", this session is the **lead**.
+The team runs itself by the message protocol in `contract/team-protocol.md`. The lead checks
+the gate, spawns the team, answers questions, shuts the team down, and reports. Nothing more.
 
-TODO (YOU) #7: the lead's procedure goes here.
+1. **Gate first.** Run `.venv/bin/python .claude/skills/audit-program/build_pack.py --gate`.
+   If it fails, report to the auditor which risks are undecided or what is missing, and **stop**.
+   Nothing is planned and no teammate is spawned.
+2. **Spawn three teammates** from `.claude/agents/`, named exactly `planner`, `challenger` and
+   `qa-reviewer`. Tell each one: the names of the other two; that the gate is closed (paste the
+   approved scope the gate printed); and its own start condition. The **planner starts at once**.
+   The **challenger and qa-reviewer wait for `PACK READY v1`**. Remind each that it writes only
+   its own file.
+3. **Let the team run.** Teammates message each other directly (`PACK READY`, `CHALLENGE`,
+   `RESPONSE`, `QA vN: FAIL`). The lead does **not** relay, summarise or forward messages it was
+   not asked to handle, and does **not** edit any teammate's file or any file in `outputs/`.
+   It answers questions put to it. For a `QA BLOCKED ON INPUT` or a `<NAME> BLOCKED`, it reports
+   to the auditor what input is missing and does not patch the input itself.
+4. **Shut down.** When `PLANNER DONE`, `CHALLENGER DONE` and `QA DONE` have all arrived, shut the
+   three teammates down.
+5. **Report** to the auditor, in under 300 words: the risks in scope; the three documents
+   (`planning-memo.md`, `risk-control-matrix.md`, `audit-program.md`) and the sampled-transaction
+   count copied from the planner's `PLANNER DONE` lines; the challenges marked *for the auditor*;
+   the QA verdict; and the request to complete the sign-off block at the end of
+   `outputs/review.md`. If QA says **`BLOCKED`**, the pack goes **back to the team** (tell the
+   planner the failing checks and wait for a new `QA DONE`), never to the auditor for sign-off.
+
+The lead never writes the auditor's parts: gate decisions, the sign-off block, `DESIGN.md`.

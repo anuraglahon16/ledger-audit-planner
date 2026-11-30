@@ -1,0 +1,110 @@
+[
+ {
+  "test": "threshold_clustering",
+  "pass": true,
+  "row_id": "Over500_2026_P04_-_published.xlsx:1281",
+  "expected": {
+   "in_band": true,
+   "band_payments": 45
+  },
+  "found": {
+   "in_band": true,
+   "band_payments": 45
+  },
+  "threshold": 25000.0
+ },
+ {
+  "test": "split_purchases",
+  "pass": true,
+  "row_id": "Over500_2026_P02_-_published.xlsx:691",
+  "expected": {
+   "window_total": 2524806.85,
+   "n_payments": 55
+  },
+  "found": {
+   "window_total": 2524806.85,
+   "n_payments": 55,
+   "span_days": 27
+  },
+  "window_id": "W00311"
+ },
+ {
+  "test": "high_value_suppliers",
+  "pass": true,
+  "row_id": "Over500_2026_P02_-_published.xlsx:691",
+  "expected": {
+   "total_gbp": 7377922.21,
+   "annualised_estimate": 29511688.84,
+   "n_payments": 126
+  },
+  "found": {
+   "total_gbp": 7377922.21,
+   "annualised_estimate": 29511688.84,
+   "n_payments": 126
+  },
+  "supplier_norm": "VOLKERHIGHWAYS"
+ },
+ {
+  "test": "off_contract",
+  "pass": true,
+  "row_id": "Over500_2026_P02_-_published.xlsx:691",
+  "expected": {
+   "match_class": "none"
+  },
+  "found": {
+   "match_class": "none_or_near_contain",
+   "best_ratio": 0.4
+  },
+  "supplier_norm": "VOLKERHIGHWAYS"
+ },
+ {
+  "test": "duplicates",
+  "pass": true,
+  "row_id": "Over500_2026_P04_-_published.xlsx:2229",
+  "expected": {
+   "members": [
+    "Over500_2026_P04_-_published.xlsx:2229",
+    "Over500_2026_P04_-_published.xlsx:2968"
+   ],
+   "tier": "same_timestamp"
+  },
+  "found": {
+   "members": [
+    "Over500_2026_P04_-_published.xlsx:2229",
+    "Over500_2026_P04_-_published.xlsx:2968"
+   ],
+   "tier": "same_timestamp"
+  },
+  "group_id": "D00157"
+ },
+ {
+  "test": "expired_notice_spend",
+  "pass": true,
+  "row_id": "Over500_2026_P03_-_published.xlsx:704",
+  "expected": {
+   "all_notices_ended_before_window": true,
+   "total_gbp": 91306.75
+  },
+  "found": {
+   "all_notices_ended_before_window": true,
+   "total_gbp": 91306.75,
+   "latest_end": "2024-10-11"
+  },
+  "supplier_norm": "HOPE AND CLAY"
+ },
+ {
+  "test": "spend_vs_award",
+  "pass": true,
+  "row_id": "Over500_2026_P02_-_published.xlsx:241",
+  "expected": {
+   "ratio": 13.8433
+  },
+  "found": {
+   "ratio": 13.8433,
+   "award_annual_rate": 47770.29,
+   "annualised_estimate": 661297.88
+  },
+  "supplier_norm": "FD TRAVELS",
+  "notice_id": "IT-402-1471-P00001471 - AWARD"
+ }
+]
