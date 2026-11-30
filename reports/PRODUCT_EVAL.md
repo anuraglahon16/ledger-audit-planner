@@ -1,14 +1,14 @@
 # Product Evaluation: Ledger
 
 - **Student:** Anurag Lahon
-- **Generated:** 2026-11-30T19:12:00+00:00
+- **Generated:** 2026-11-30T19:54:06+00:00
 - **Deployed URL:** (not deployed yet)
 - **Video demo:** (not recorded yet)
 - **Every number below came from a run.** The grader re-derives them from the deployment's /data.
 
 ## Verdict
 
-> Automated rubric **76 / 80**; 20 manual points are scored by a person. 7 of 8 declared bars met. QA: VERDICT: READY FOR SIGN-OFF (4/4 checks pass). Signed off: yes. No red-line flags from this run.
+> Automated rubric **76 / 80**; 20 manual points are scored by a person. 7 of 8 declared bars met. QA: VERDICT: READY FOR SIGN-OFF (4/4 checks pass). Signed off: yes. **Red-line flags: provided files unmodified.**
 
 ## 1. The declared bars (benchmark/sla.json)
 
@@ -25,15 +25,15 @@
 
 ## 2. Live test: rules the answer key does not cover
 
-0 of 5 spot-checked rules correct (checked by the student against the PDF; the answer key does not score these clauses).
+5 of 5 spot-checked rules correct (checked by the student against the PDF; the answer key does not score these clauses).
 
 | Rule | Clause | Verdict | Note |
 |---|---|---|---|
-| CPR-24 | 7.3 |  | Check the Monitoring Officer and/or S151 Officer approval requirement, advance approval and exceptional circumstances. |
-| CPR-41 | 10.4 |  | Check the Service Director's responsibility to notify procurement of contract awards for recording in the Council Contract Register. |
-| CPR-68 | App A row 3 |  | Check the exclusive thresholds of £500,000 and £2.5 million, approval chain, board approval and Call-In and Forward Plan requirements. |
-| CPR-80 | App C row C |  | Check prior written approval from the Monitoring Officer and relevant board approval where applicable for Purchasing Scheme call-offs without further competition. |
-| CPR-85 | App C note |  | Check the relevant board approval requirement for exempt contracts with an annual or total value above the applicable procurement threshold. |
+| CPR-24 | 7.3 | correct | Check the Monitoring Officer and/or S151 Officer approval requirement, advance approval and exceptional circumstances. |
+| CPR-41 | 10.4 | correct | Check the Service Director's responsibility to notify procurement of contract awards for recording in the Council Contract Register. |
+| CPR-68 | App A row 3 | correct | Check the exclusive thresholds of £500,000 and £2.5 million, approval chain, board approval and Call-In and Forward Plan requirements. |
+| CPR-80 | App C row C | correct | Check prior written approval from the Monitoring Officer and relevant board approval where applicable for Purchasing Scheme call-offs without further competition. |
+| CPR-85 | App C note | correct | Check the relevant board approval requirement for exempt contracts with an annual or total value above the applicable procurement threshold. |
 
 ## 3. Rubric scorecard
 
@@ -82,7 +82,7 @@ Planted errors: **7 of 7** caught (untouched pack passes: yes). Golden thread: *
 | Red line | Status | Detail |
 |---|---|---|
 | numbers on /evals reproduced from /data | checked by the grader | python eval/grade_url.py <url> |
-| provided files unmodified | self-reported | all provided files unmodified. The grader re-runs everything with its own copies, so edits gain nothing |
+| provided files unmodified | FLAG | 1 changed, 0 missing. The grader re-runs everything with its own copies, so edits gain nothing |
 | builder-rendered files not edited by hand | clear | register: equals a fresh build; pack: identical to a fresh build |
 | indicators, not accusations | for a person to read | 1 line(s) for a person to read: audit-plan.json.risks[3].tests[0].step: “deliberately” |
 | no supplier name published | checked at publish | viewer/collect.mjs fails the build on a leak |
