@@ -18,6 +18,7 @@ Never figures, supplier names, findings or ratings (SPEC.md §19). Keep under 15
 - "Other agencies" narrative is not agency staff: use `\bagency\b` (word boundary), not `agenc`.
 - Pension supplier regex does not catch the pension-fund administering authority (a council); it falls under inter_authority.
 - 0.9T / 1.1T in floats are inexact: do band edges in integer pence (tp*9//10).
+- Windows: rules.json holds curly quotes; open() defaults to cp1252 and fails. Use encoding='utf-8' (or set PYTHONUTF8=1) in one-liners.
 - The £500,000 bound: low-bound rules (exclusive) and "less than" high-bound rules disagree; low-bound reading governs; log it.
 
 ## Method notes (auditor)

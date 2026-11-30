@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-11-29T00:00:00Z",
+  "generated_at": "2026-11-30T00:00:00Z",
   "figures": {
     "sample_recipe_values": [
       2.0,
       3.0,
-      5.0,
       10.0,
       1000.0,
-      25000.0
+      25000.0,
+      500000.0
     ],
-    "approved_in_scope": 7,
-    "not_in_scope": 3,
+    "approved_in_scope": 8,
+    "not_in_scope": 2,
     "register_risks": 10,
-    "controls": 16,
-    "tests": 17,
-    "sampled_transactions": 137,
-    "sampled_gbp": 11141788.64,
-    "rules_total": 80,
-    "rules_cited": 32,
-    "rules_not_tested": 48,
-    "register_revision": 1,
+    "controls": 19,
+    "tests": 20,
+    "sampled_transactions": 161,
+    "sampled_gbp": 12591966.16,
+    "rules_total": 85,
+    "rules_cited": 42,
+    "rules_not_tested": 43,
+    "register_revision": 2,
     "decisions": 10,
-    "pbc_items": 41
+    "pbc_items": 59
   }
 }

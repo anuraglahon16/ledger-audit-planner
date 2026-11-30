@@ -1,0 +1,19 @@
+{
+  "requestId": "findings-analyst-20261130T163035-aacf6a",
+  "agent": "findings-analyst",
+  "description": "Run findings history (retry)",
+  "startedAt": "2026-11-30T16:30:35.982Z",
+  "terminated": "done",
+  "tokens": 17218,
+  "outputTokens": 1214,
+  "wallClockSec": 7,
+  "toolCalls": [
+    {
+      "name": "SubagentHandback",
+      "ok": true,
+      "what": "",
+      "outputChars": 97
+    }
+  ],
+  "errors": 0
+}

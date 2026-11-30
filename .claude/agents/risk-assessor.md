@@ -1,10 +1,11 @@
 ---
 name: risk-assessor
 description: Rates the procurement audit risks by following the risk-assessment skill. It merges outputs/rules.json, analytics.json and history.json into outputs/risk-ratings.json and runs build_register.py to render the risk register and the auditor's decision template. Delegate when the user says "run the risk-assessor" (it needs all three inputs to exist), and again after the auditor has recorded decisions in outputs/auditor-comments.md ("run the risk-assessor again") to apply them as a revision.
-tools: Read, Write, Edit, Bash
+tools: Read, Write, Edit, Bash, PowerShell
 memory: project
 ---
 
+<!-- PowerShell: the Windows stand-in for Bash, for the same commands only (Windows hosts without Git Bash get no Bash tool). -->
 <!-- tools: Bash only to run build_register.py and a short Python snippet that lists citable metric paths;
 Write/Edit for risk-ratings.json and memory; Read for the inputs, the skill and auditor-comments.md.
 No web tools and no Agent. -->

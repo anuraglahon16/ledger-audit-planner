@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T02:18:39+00:00",
+ "generated_at": "2026-11-30T16:32:43+00:00",
  "scripts": [
   "scripts/ledger_common.py",
   "scripts/clean.py",
@@ -64,7 +64,7 @@
    "Every annualised figure is an estimate equal to total x 12 / months_covered (3 months); it is labelled annualised_estimate.",
    "Tagging is by keyword regex on Service, Expenditure category and Narrative (first match wins); social-care 'Third Party Payments | Private Contractors' rows are tagged care_or_education_placement as commissioned care. Tags are indicators of payment type, not verified classifications.",
    "Bounds that cite named statutory thresholds (threshold_relevant, threshold_goods_services, threshold_works_concession, threshold_light_touch) are null in rules.json and are not tested.",
-   "Inclusivity disagreement at \u00a3500,000: low-bound rules CPR-04, CPR-24, CPR-64, CPR-71 read a payment of exactly \u00a3500,000 as below the threshold, while high-bound rules CPR-63, CPR-69, CPR-70 read it the other way. The low-bound reading is used (the rule that opens the band above the threshold governs it).",
+   "Inclusivity disagreement at \u00a3500,000: low-bound rules CPR-04, CPR-27, CPR-68, CPR-76 read a payment of exactly \u00a3500,000 as below the threshold, while high-bound rules CPR-67, CPR-74, CPR-75 read it the other way. The low-bound reading is used (the rule that opens the band above the threshold governs it).",
    "Competition-triggering definition (auditor decision 2026-11-29): a threshold triggers competition only when at least one rule citing it requires quotes or tenders from more than one source (required_action matches three|five|tenders|Invitation to Tender|competitive tender, case-insensitive); 'at least one quote' does not."
   ]
  },
@@ -74,7 +74,7 @@
    "inclusive": false,
    "competition_triggering": false,
    "rule_ids": [
-    "CPR-66"
+    "CPR-71"
    ]
   },
   {
@@ -82,12 +82,11 @@
    "inclusive": true,
    "competition_triggering": true,
    "rule_ids": [
-    "CPR-19",
-    "CPR-66",
-    "CPR-67",
-    "CPR-68",
-    "CPR-69",
-    "CPR-70"
+    "CPR-71",
+    "CPR-72",
+    "CPR-73",
+    "CPR-74",
+    "CPR-75"
    ]
   },
   {
@@ -96,13 +95,13 @@
    "competition_triggering": true,
    "rule_ids": [
     "CPR-04",
-    "CPR-23",
-    "CPR-24",
-    "CPR-63",
-    "CPR-64",
-    "CPR-69",
-    "CPR-70",
-    "CPR-71"
+    "CPR-26",
+    "CPR-27",
+    "CPR-67",
+    "CPR-68",
+    "CPR-74",
+    "CPR-75",
+    "CPR-76"
    ]
   },
   {
@@ -110,71 +109,71 @@
    "inclusive": true,
    "competition_triggering": false,
    "rule_ids": [
-    "CPR-64",
-    "CPR-65"
+    "CPR-68",
+    "CPR-69"
    ]
   }
  ],
  "skipped": [
   {
-   "test": "bands at threshold_relevant (CPR-08 low bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-12 low bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-12 low bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-16 low bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-22 high bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-25 high bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-23 low bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-26 low bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-32 low bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-36 low bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-58 low bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-62 low bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-62 high bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-66 high bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-63 low bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-67 low bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_goods_services (CPR-67 high bound)",
-   "reason": "parameter threshold_goods_services is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_goods_services (CPR-72 high bound)",
+   "reason": "parameter procurement_threshold_goods_services is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_goods_services (CPR-68 high bound)",
-   "reason": "parameter threshold_goods_services is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_goods_services (CPR-73 high bound)",
+   "reason": "parameter procurement_threshold_goods_services is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_works_concession (CPR-71 high bound)",
-   "reason": "parameter threshold_works_concession is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-76 high bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-72 low bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-77 low bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-77 high bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-82 high bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-78 low bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-83 low bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   },
   {
-   "test": "bands at threshold_relevant (CPR-80 low bound)",
-   "reason": "parameter threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
+   "test": "bands at procurement_threshold_relevant (CPR-85 low bound)",
+   "reason": "parameter procurement_threshold_relevant is null in rules.json; statutory threshold not supplied by the auditor"
   }
  ],
  "contracts": {
@@ -217,18 +216,17 @@
    },
    "rule_ids": [
     "CPR-04",
-    "CPR-19",
-    "CPR-23",
-    "CPR-24",
-    "CPR-63",
-    "CPR-64",
-    "CPR-65",
-    "CPR-66",
+    "CPR-26",
+    "CPR-27",
     "CPR-67",
     "CPR-68",
     "CPR-69",
-    "CPR-70",
-    "CPR-71"
+    "CPR-71",
+    "CPR-72",
+    "CPR-73",
+    "CPR-74",
+    "CPR-75",
+    "CPR-76"
    ],
    "file": "outputs/analytics-full/threshold-clustering.csv",
    "t_1000": {
@@ -392,7 +390,7 @@
       "payments": 3
      },
      {
-      "supplier_norm": "BETTER GROUP",
+      "supplier_norm": "FOCUS SUPPORT",
       "payments": 2
      }
     ]
@@ -605,52 +603,12 @@
      "pay_date": "2026-05-08"
     },
     {
-     "row_id": "Over500_2026_P04_-_published.xlsx:50",
+     "row_id": "Over500_2026_P04_-_published.xlsx:3787",
      "threshold": 1000.0,
      "amount": 1000.0,
-     "supplier_norm": "BERKSHIRE MECHANICAL SERVICES",
+     "supplier_norm": "VOLKERHIGHWAYS",
      "tag": "general_procurement",
-     "pay_date": "2026-07-09"
-    },
-    {
-     "row_id": "Over500_2026_P03_-_published.xlsx:651",
-     "threshold": 1000.0,
-     "amount": 1000.0,
-     "supplier_norm": "MOTOFIX ACCIDENT REPAIR CENTRE",
-     "tag": "general_procurement",
-     "pay_date": "2026-06-15"
-    },
-    {
-     "row_id": "Over500_2026_P03_-_published.xlsx:280",
-     "threshold": 1000.0,
-     "amount": 1000.0,
-     "supplier_norm": "BERKSHIRE MECHANICAL SERVICES",
-     "tag": "general_procurement",
-     "pay_date": "2026-06-25"
-    },
-    {
-     "row_id": "Over500_2026_P04_-_published.xlsx:535",
-     "threshold": 1000.0,
-     "amount": 1000.0,
-     "supplier_norm": "BCJD",
-     "tag": "general_procurement",
-     "pay_date": "2026-07-16"
-    },
-    {
-     "row_id": "Over500_2026_P04_-_published.xlsx:597",
-     "threshold": 1000.0,
-     "amount": 1000.0,
-     "supplier_norm": "ROADSIDE TECHNOLOGIES",
-     "tag": "general_procurement",
-     "pay_date": "2026-07-30"
-    },
-    {
-     "row_id": "Over500_2026_P03_-_published.xlsx:50",
-     "threshold": 1000.0,
-     "amount": 1000.0,
-     "supplier_norm": "BERKSHIRE MECHANICAL SERVICES",
-     "tag": "general_procurement",
-     "pay_date": "2026-06-03"
+     "pay_date": "2026-07-15"
     },
     {
      "row_id": "Over500_2026_P04_-_published.xlsx:1006",
@@ -669,12 +627,12 @@
      "pay_date": "2026-07-16"
     },
     {
-     "row_id": "Over500_2026_P04_-_published.xlsx:3787",
+     "row_id": "Over500_2026_P04_-_published.xlsx:50",
      "threshold": 1000.0,
      "amount": 1000.0,
-     "supplier_norm": "VOLKERHIGHWAYS",
+     "supplier_norm": "BERKSHIRE MECHANICAL SERVICES",
      "tag": "general_procurement",
-     "pay_date": "2026-07-15"
+     "pay_date": "2026-07-09"
     },
     {
      "row_id": "Over500_2026_P02_-_published.xlsx:538",
@@ -683,6 +641,46 @@
      "supplier_norm": "BECKY TURNER",
      "tag": "general_procurement",
      "pay_date": "2026-05-13"
+    },
+    {
+     "row_id": "Over500_2026_P02_-_published.xlsx:449",
+     "threshold": 1000.0,
+     "amount": 1000.0,
+     "supplier_norm": "PREPAID FINANCIAL SERVICES",
+     "tag": "general_procurement",
+     "pay_date": "2026-05-27"
+    },
+    {
+     "row_id": "Over500_2026_P02_-_published.xlsx:662",
+     "threshold": 1000.0,
+     "amount": 1000.0,
+     "supplier_norm": "H F",
+     "tag": "general_procurement",
+     "pay_date": "2026-05-06"
+    },
+    {
+     "row_id": "Over500_2026_P03_-_published.xlsx:651",
+     "threshold": 1000.0,
+     "amount": 1000.0,
+     "supplier_norm": "MOTOFIX ACCIDENT REPAIR CENTRE",
+     "tag": "general_procurement",
+     "pay_date": "2026-06-15"
+    },
+    {
+     "row_id": "Over500_2026_P03_-_published.xlsx:280",
+     "threshold": 1000.0,
+     "amount": 1000.0,
+     "supplier_norm": "BERKSHIRE MECHANICAL SERVICES",
+     "tag": "general_procurement",
+     "pay_date": "2026-06-25"
+    },
+    {
+     "row_id": "Over500_2026_P03_-_published.xlsx:50",
+     "threshold": 1000.0,
+     "amount": 1000.0,
+     "supplier_norm": "BERKSHIRE MECHANICAL SERVICES",
+     "tag": "general_procurement",
+     "pay_date": "2026-06-03"
     }
    ]
   },
@@ -701,18 +699,17 @@
    },
    "rule_ids": [
     "CPR-04",
-    "CPR-11",
-    "CPR-19",
-    "CPR-23",
-    "CPR-24",
-    "CPR-63",
-    "CPR-64",
-    "CPR-66",
+    "CPR-15",
+    "CPR-26",
+    "CPR-27",
     "CPR-67",
     "CPR-68",
-    "CPR-69",
-    "CPR-70",
-    "CPR-71"
+    "CPR-71",
+    "CPR-72",
+    "CPR-73",
+    "CPR-74",
+    "CPR-75",
+    "CPR-76"
    ],
    "files": [
     "outputs/analytics-full/split-purchases-windows.csv",
@@ -1503,8 +1500,8 @@
     "near_contain_min_token_letters": 5
    },
    "rule_ids": [
-    "CPR-68",
-    "CPR-70"
+    "CPR-73",
+    "CPR-75"
    ],
    "file": "outputs/analytics-full/high-value-suppliers.csv",
    "suppliers_tested": 673,
@@ -1824,12 +1821,11 @@
     "inclusive": true
    },
    "rule_ids": [
-    "CPR-19",
-    "CPR-66",
-    "CPR-67",
-    "CPR-68",
-    "CPR-69",
-    "CPR-70"
+    "CPR-71",
+    "CPR-72",
+    "CPR-73",
+    "CPR-74",
+    "CPR-75"
    ],
    "file": "outputs/analytics-full/high-value-suppliers.csv",
    "suppliers": 673,
@@ -2439,7 +2435,7 @@
     "window_start": "2026-05-01"
    },
    "rule_ids": [
-    "CPR-76"
+    "CPR-81"
    ],
    "file": "outputs/analytics-full/expired-notice-spend.csv",
    "suppliers": 7,
@@ -2550,8 +2546,8 @@
     "flag_ratio_min": 1.25
    },
    "rule_ids": [
-    "CPR-77",
-    "CPR-78"
+    "CPR-82",
+    "CPR-83"
    ],
    "file": "outputs/analytics-full/spend-vs-award.csv",
    "suppliers_compared": 23,

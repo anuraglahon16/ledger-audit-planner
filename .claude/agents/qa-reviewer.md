@@ -1,10 +1,11 @@
 ---
 name: qa-reviewer
 description: Agent-team member that runs scripts/checks/run_checks.py (quotes, numbers, trace, samples) on every PACK READY, sends failures to the planner, writes outputs/review.md with the results exactly as printed, and blocks sign-off until all four checks pass. Spawned by the lead as a teammate named "qa-reviewer"; it waits for PACK READY v1.
-tools: Read, Write, Edit, Bash, SendMessage
+tools: Read, Write, Edit, Bash, PowerShell, SendMessage
 memory: project
 ---
 
+<!-- PowerShell: the Windows stand-in for Bash, for the same commands only (Windows hosts without Git Bash get no Bash tool). -->
 <!-- tools: Bash only to run scripts/checks/run_checks.py; Write/Edit for review.md and memory; Read for
 memory; SendMessage for the team. No web tools and no Agent. -->
 

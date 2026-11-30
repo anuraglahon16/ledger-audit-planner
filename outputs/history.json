@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-11-30T02:51:30+00:00",
+  "generated_at": "2026-11-30T16:35:09+00:00",
   "source_documents": [
     {
       "file": "audit-completed-work-2024-25-annual.pdf",
-      "title": "Internal Audit Plan Update Report (End of March 2025), Appendix A: completed work 2024/25",
+      "title": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed work 2024/25",
       "pages": 2
     },
     {
       "file": "audit-completed-work-2025-26-q3.pdf",
-      "title": "Internal Audit Plan Update Report (End of December 2025), Appendix A: completed work 2025/26 Q3",
+      "title": "Internal Audit Plan Update Report (End of December 2025), Appendix A - completed work 2025/26 Q3",
       "pages": 1
     },
     {
@@ -26,364 +26,306 @@
     {
       "item": "strategic-risk-register",
       "status": "exempt, not public",
-      "consequence": "the council's own strategic risk scores cannot be compared"
+      "consequence": "The council's own strategic risk scores cannot be compared."
     },
     {
       "item": "planned-audit-list",
-      "status": "not in the papers: the plan report says the 2025-2028 work programme is attached at Appendix D, which is not included in the paper provided",
-      "consequence": "planned_audits is empty; no planned audit titles, years or procurement coverage can be recorded",
-      "source": "internal-audit-plan-2025-28.pdf",
-      "pdf_page": 3,
-      "quote": "The proposed work programme for Internal Audit for the period 2025-2028 is attached at Appendix D."
+      "status": "not in the papers: Appendix D (Internal Audit Plan 2025 to 2028) is referenced by the cover report but not included",
+      "consequence": "No planned audit titles, years, risk levels or days can be recorded; planned_audits is empty."
+    },
+    {
+      "item": "audit-plan-appendices",
+      "status": "not in the papers: Appendices A (Charter), B (Strategy), C (Reporting Protocol), E (Anti-Fraud Work Plan) and F (Quality and Improvement Programme) are referenced but not included",
+      "consequence": "The audit risk-assessment method, fraud plan content and reporting protocol detail cannot be recorded."
     },
     {
       "item": "assurance-level-definitions",
-      "status": "not in the papers: no definition of Substantial, Reasonable, Limited or Weak is printed",
-      "consequence": "opinions can only be recorded as printed; their meaning rests on the derivation note only"
+      "status": "not in the papers: no definition of each assurance level is printed",
+      "consequence": "Opinions are recorded as printed; what each level means cannot be sourced."
     },
     {
-      "item": "open-agreed-actions",
-      "status": "not itemised in the papers",
-      "consequence": "agreed_actions is empty; open or overdue procurement actions cannot be identified"
+      "item": "agreed-actions-not-itemised",
+      "status": "not in the papers: open or overdue agreed actions are not listed",
+      "consequence": "agreed_actions is empty; open procurement-related actions cannot be identified."
     },
     {
-      "item": "procurement-audit-findings-detail",
+      "item": "procurement-audit-findings",
       "status": "not in the papers: only titles and opinions are printed for procurement-related audits",
-      "consequence": "no procurement-specific findings or recommendations can be cited"
-    },
-    {
-      "item": "corporate-risk-register-contents",
-      "status": "not in the papers",
-      "consequence": "corporate risks and their scores cannot be compared with the register"
-    },
-    {
-      "item": "internal-audit-strategy-appendix-b",
-      "status": "not in the papers: the audit risk assessment/scheduling method is in Appendix B, not included",
-      "consequence": "how Internal Audit rates audit areas cannot be recorded",
-      "source": "internal-audit-plan-2025-28.pdf",
-      "pdf_page": 4,
-      "quote": "The document also sets out how the audit risk assessment/scheduling of audits is carried out."
-    },
-    {
-      "item": "anti-fraud-work-plan-appendix-e",
-      "status": "not in the papers: Appendix E is referenced but not included",
-      "consequence": "planned anti-fraud work touching procurement cannot be recorded"
+      "consequence": "The findings behind the Contract Letting, Accounts Payable and care-purchasing opinions cannot be cited."
     }
   ],
   "audits": [
     {
       "id": "AUD-01",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "Contract Letting Reasonable Assurance",
       "audit_title": "Contract Letting",
       "opinion": "Reasonable Assurance",
       "implementation_opinion": null,
-      "procurement_relevance": "direct: the audit title refers to the letting of contracts",
+      "procurement_relevance": "direct: reviews contract letting",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed audits",
-      "directorate": "Resources / Finance, Property and Procurement"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "Contract Letting Reasonable Assurance"
     },
     {
       "id": "AUD-02",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "Housing Benefit and Council Tax Hardship Fund Reasonable Assurance",
       "audit_title": "Housing Benefit and Council Tax Hardship Fund",
       "opinion": "Reasonable Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed audits",
-      "directorate": "Resources / Finance, Property and Procurement"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "Housing Benefit and Council Tax Hardship Fund Reasonable Assurance"
     },
     {
       "id": "AUD-03",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "Bank Reconciliation Substantial Assurance",
       "audit_title": "Bank Reconciliation",
       "opinion": "Substantial Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed audits",
-      "directorate": "Resources / Finance, Property and Procurement"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "Bank Reconciliation Substantial Assurance"
     },
     {
       "id": "AUD-04",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "Systems Security (Firewall, Antivirus, Traffic Management) Reasonable Assurance",
       "audit_title": "Systems Security (Firewall, Antivirus, Traffic Management)",
       "opinion": "Reasonable Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed audits",
-      "directorate": "Resources / Transformation"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "Systems Security (Firewall, Antivirus, Traffic Management) Reasonable Assurance"
     },
     {
       "id": "AUD-05",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "Joint Agreement Governance Advisory - no opinion given",
       "audit_title": "Joint Agreement Governance",
       "opinion": "Advisory - no opinion given",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed audits",
-      "directorate": "People / Public Health"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "Joint Agreement Governance Advisory - no opinion given"
     },
     {
       "id": "AUD-06",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "Public Protection Partnership – Financial Control Processes Substantial Assurance",
       "audit_title": "Public Protection Partnership – Financial Control Processes",
       "opinion": "Substantial Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed audits",
-      "directorate": "Place / Communities"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "Public Protection Partnership – Financial Control Processes Substantial Assurance"
     },
     {
       "id": "AUD-07",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "Springfield Substantial Assurance",
       "audit_title": "Springfield",
       "opinion": "Substantial Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed audits",
-      "directorate": "Schools / Primary"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed audits (schools, primary)",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "Springfield Substantial Assurance"
     },
     {
       "id": "AUD-08",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "St Paul’s Reasonable Assurance",
       "audit_title": "St Paul’s",
       "opinion": "Reasonable Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed audits",
-      "directorate": "Schools / Primary"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed audits (schools, primary)",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "St Paul’s Reasonable Assurance"
     },
     {
       "id": "AUD-09",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "St John and St Nicolas Federation Reasonable Assurance",
       "audit_title": "St John and St Nicolas Federation",
       "opinion": "Reasonable Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed audits",
-      "directorate": "Schools / Primary"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed audits (schools, primary)",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "St John and St Nicolas Federation Reasonable Assurance"
     },
     {
       "id": "AUD-10",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 1,
-      "quote": "Fixed Asset Register",
       "audit_title": "Fixed Asset Register",
       "opinion": "Advisory – no opinion",
       "implementation_opinion": "Satisfactory",
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed follow ups",
-      "directorate": "Resources/Finance, Property and Procurement"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed follow ups",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "Fixed Asset Register Overall Opinion - Report Advisory – no opinion"
     },
     {
       "id": "AUD-11",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 2,
-      "quote": "Garland (now Burghfield Common Federation) Weak Unsatisfactory",
       "audit_title": "Garland (now Burghfield Common Federation)",
       "opinion": "Weak",
       "implementation_opinion": "Unsatisfactory",
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed follow ups",
-      "directorate": "Schools / Primary"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed follow ups (schools, primary)",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 2,
+      "quote": "Garland (now Burghfield Common Federation) Weak Unsatisfactory"
     },
     {
       "id": "AUD-12",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 2,
-      "quote": "Westwood Farm",
       "audit_title": "Westwood Farm",
       "opinion": "Limited Assurance",
       "implementation_opinion": "Satisfactory",
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed follow ups",
-      "directorate": "Schools / Primary"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed follow ups (schools, primary); title printed after the opinion cells in plain text, row pairing read from layout text",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 2,
+      "quote": "Limited Assurance Satisfactory Schools Primary Westwood Farm"
     },
     {
       "id": "AUD-13",
-      "source": "audit-completed-work-2024-25-annual.pdf",
-      "pdf_page": 2,
-      "quote": "Transformation SWOT",
       "audit_title": "Transformation SWOT",
       "opinion": null,
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2024/25",
-      "paper": "Internal Audit Plan Update Report (End of March 2025), 2024/25 annual",
-      "section": "Completed advisory reviews/other work",
-      "directorate": "Transformation, Customer and ICT"
+      "paper": "Internal Audit Plan Update Report (End of March 2025), Appendix A - completed advisory reviews/other work",
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 2,
+      "quote": "Review Title Transformation, Customer and ICT Transformation SWOT"
     },
     {
       "id": "AUD-14",
-      "source": "audit-completed-work-2025-26-q3.pdf",
-      "pdf_page": 1,
-      "quote": "Recruitment (Talent Attraction) and Retention",
       "audit_title": "Recruitment (Talent Attraction) and Retention",
       "opinion": "Reasonable Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2025/26",
-      "paper": "Internal Audit Plan Update Report (End of December 2025), 2025/26 Q3",
-      "section": "Completed audits",
-      "directorate": "Resources / Strategy and Governance"
+      "paper": "Internal Audit Plan Update Report (End of December 2025), Appendix A - completed audits; opinion read from layout text",
+      "source": "audit-completed-work-2025-26-q3.pdf",
+      "pdf_page": 1,
+      "quote": "Recruitment (Talent Attraction) and Retention"
     },
     {
       "id": "AUD-15",
-      "source": "audit-completed-work-2025-26-q3.pdf",
-      "pdf_page": 1,
-      "quote": "Accounts Payable Reasonable Assurance",
       "audit_title": "Accounts Payable",
       "opinion": "Reasonable Assurance",
       "implementation_opinion": null,
-      "procurement_relevance": "direct: accounts payable is the payment process for supplier invoices",
+      "procurement_relevance": "direct: reviews accounts payable (payments to suppliers)",
       "year": "2025/26",
-      "paper": "Internal Audit Plan Update Report (End of December 2025), 2025/26 Q3",
-      "section": "Completed audits",
-      "directorate": "Resources / Finance, Property and Procurement"
+      "paper": "Internal Audit Plan Update Report (End of December 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2025-26-q3.pdf",
+      "pdf_page": 1,
+      "quote": "Accounts Payable Reasonable Assurance"
     },
     {
       "id": "AUD-16",
-      "source": "audit-completed-work-2025-26-q3.pdf",
-      "pdf_page": 1,
-      "quote": "Personal Budgets (Direct Payments) Limited Assurance",
       "audit_title": "Personal Budgets (Direct Payments)",
       "opinion": "Limited Assurance",
       "implementation_opinion": null,
-      "procurement_relevance": "indirect: the audit title refers to payments (direct payments under personal budgets)",
+      "procurement_relevance": "indirect: concerns direct payments made from personal budgets",
       "year": "2025/26",
-      "paper": "Internal Audit Plan Update Report (End of December 2025), 2025/26 Q3",
-      "section": "Completed audits",
-      "directorate": "People / Children with Disabilities and SEN Teams"
+      "paper": "Internal Audit Plan Update Report (End of December 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2025-26-q3.pdf",
+      "pdf_page": 1,
+      "quote": "Personal Budgets (Direct Payments) Limited Assurance"
     },
     {
       "id": "AUD-17",
-      "source": "audit-completed-work-2025-26-q3.pdf",
-      "pdf_page": 1,
-      "quote": "Separated Children (UASC) Substantial Assurance",
       "audit_title": "Separated Children (UASC)",
       "opinion": "Substantial Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2025/26",
-      "paper": "Internal Audit Plan Update Report (End of December 2025), 2025/26 Q3",
-      "section": "Completed audits",
-      "directorate": "People / Children and Family"
+      "paper": "Internal Audit Plan Update Report (End of December 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2025-26-q3.pdf",
+      "pdf_page": 1,
+      "quote": "Separated Children (UASC) Substantial Assurance"
     },
     {
       "id": "AUD-18",
-      "source": "audit-completed-work-2025-26-q3.pdf",
-      "pdf_page": 1,
-      "quote": "Purchase of Residential and Nursing Care Provision Reasonable Assurance",
       "audit_title": "Purchase of Residential and Nursing Care Provision",
       "opinion": "Reasonable Assurance",
       "implementation_opinion": null,
-      "procurement_relevance": "direct: the audit title refers to the purchase (commissioning) of care provision from providers",
+      "procurement_relevance": "direct: reviews purchase of residential and nursing care provision (commissioning)",
       "year": "2025/26",
-      "paper": "Internal Audit Plan Update Report (End of December 2025), 2025/26 Q3",
-      "section": "Completed audits",
-      "directorate": "People / Adult Social Care"
+      "paper": "Internal Audit Plan Update Report (End of December 2025), Appendix A - completed audits",
+      "source": "audit-completed-work-2025-26-q3.pdf",
+      "pdf_page": 1,
+      "quote": "Purchase of Residential and Nursing Care Provision Reasonable Assurance"
     },
     {
       "id": "AUD-19",
-      "source": "audit-completed-work-2025-26-q3.pdf",
-      "pdf_page": 1,
-      "quote": "Winchcombe Reasonable Assurance",
       "audit_title": "Winchcombe",
       "opinion": "Reasonable Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2025/26",
-      "paper": "Internal Audit Plan Update Report (End of December 2025), 2025/26 Q3",
-      "section": "Completed audits",
-      "directorate": "Schools / Primary"
+      "paper": "Internal Audit Plan Update Report (End of December 2025), Appendix A - completed audits (schools, primary)",
+      "source": "audit-completed-work-2025-26-q3.pdf",
+      "pdf_page": 1,
+      "quote": "Winchcombe Reasonable Assurance"
     },
     {
       "id": "AUD-20",
-      "source": "audit-completed-work-2025-26-q3.pdf",
-      "pdf_page": 1,
-      "quote": "Curridge Substantial Assurance",
       "audit_title": "Curridge",
       "opinion": "Substantial Assurance",
       "implementation_opinion": null,
       "procurement_relevance": "none stated",
       "year": "2025/26",
-      "paper": "Internal Audit Plan Update Report (End of December 2025), 2025/26 Q3",
-      "section": "Completed audits",
-      "directorate": "Schools / Primary"
+      "paper": "Internal Audit Plan Update Report (End of December 2025), Appendix A - completed audits (schools, primary)",
+      "source": "audit-completed-work-2025-26-q3.pdf",
+      "pdf_page": 1,
+      "quote": "Curridge Substantial Assurance"
     }
   ],
   "opinion_basis": {
-    "summary": "The papers state how the overall opinion is derived; they do not define each assurance level (see gap assurance-level-definitions).",
-    "items": [
-      {
-        "source": "audit-completed-work-2024-25-annual.pdf",
-        "pdf_page": 1,
-        "quote": "The overall opinion is derived from the number/significance of recommendations together with using professional judgement."
-      },
-      {
-        "source": "audit-completed-work-2024-25-annual.pdf",
-        "pdf_page": 1,
-        "quote": "The auditor’s judgement takes into account the depth of coverage of the review (which could result in more issues being identified) together with the size/complexity of the system being reviewed)."
-      },
-      {
-        "source": "audit-completed-work-2025-26-q3.pdf",
-        "pdf_page": 1,
-        "quote": "The overall opinion is derived from the number/significance of recommendations together with using professional judgement."
-      },
-      {
-        "source": "audit-completed-work-2025-26-q3.pdf",
-        "pdf_page": 1,
-        "quote": "The auditor’s judgement takes into account the depth of coverage of the review (which could result in more issues being identified) together with the size/complexity of the system being reviewed)."
-      }
-    ]
+    "note": "Neither paper defines the individual assurance levels; both print only how the overall opinion is derived. See gap assurance-level-definitions.",
+    "derivation_2024_25": {
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "The overall opinion is derived from the number/significance of recommendations together with using professional judgement."
+    },
+    "derivation_2025_26_q3": {
+      "source": "audit-completed-work-2025-26-q3.pdf",
+      "pdf_page": 1,
+      "quote": "The overall opinion is derived from the number/significance of recommendations together with using professional judgement."
+    },
+    "auditor_judgement": {
+      "source": "audit-completed-work-2024-25-annual.pdf",
+      "pdf_page": 1,
+      "quote": "The auditor’s judgement takes into account the depth of coverage of the review (which could result in more issues being identified) together with the size/complexity of the system being reviewed)."
+    }
   },
   "agreed_actions": [],
   "planned_audits": [],
   "audit_approach": {
     "risk_based_plan": {
       "source": "internal-audit-plan-2025-28.pdf",
-      "pdf_page": 4,
-      "quote": "set out a risk-based plan of work for Internal Audit"
+      "pdf_page": 3,
+      "quote": "The key purpose of this report is to set out a risk-based plan of work for Internal Audit that will provide assurance to senior management, members and the Governance Committee"
+    },
+    "plan_location": {
+      "source": "internal-audit-plan-2025-28.pdf",
+      "pdf_page": 3,
+      "quote": "The proposed work programme for Internal Audit for the period 2025-2028 is attached at Appendix D."
     },
     "how_plan_is_built": {
       "source": "internal-audit-plan-2025-28.pdf",
@@ -393,90 +335,47 @@
     "plan_structure": {
       "source": "internal-audit-plan-2025-28.pdf",
       "pdf_page": 5,
-      "quote": "The Plan is broken down by Corporate Audits, then by Executive Director, and Service Director."
+      "quote": "is broken down by Corporate Audits, then by Executive Director, and Service Director."
     },
     "plan_content_per_audit": {
       "source": "internal-audit-plan-2025-28.pdf",
       "pdf_page": 5,
       "quote": "The type of audit, setting out any direct links with the Council Strategy and Corporate Risk Register."
     },
-    "three_year_timeframe": {
-      "source": "internal-audit-plan-2025-28.pdf",
-      "pdf_page": 3,
-      "quote": "Internal Audit have risk assessed as needing to be audited over a three-year timeframe."
-    },
     "resourcing": {
       "source": "internal-audit-plan-2025-28.pdf",
       "pdf_page": 5,
       "quote": "The Audit Team consists of five staff; the Audit Manager, a Principal Auditor, two Senior Auditors and one Auditor post."
     },
-    "resource_sufficiency": {
+    "resource_vs_plan": {
       "source": "internal-audit-plan-2025-28.pdf",
-      "pdf_page": 3,
-      "quote": "The plan over the three-year period shows the level of resource is sufficient to meet the planned programme of work."
+      "pdf_page": 5,
+      "quote": "The plan over the three-year period shows the level of resource is approximately in line with the number of days in the planned programme of work."
     },
     "performance_target": {
       "source": "internal-audit-plan-2025-28.pdf",
       "pdf_page": 5,
       "quote": "The Audit Team has an in-service reportable performance target to achieve at least 80% of the audit plan for the year."
     },
-    "standards": {
-      "source": "internal-audit-plan-2025-28.pdf",
-      "pdf_page": 3,
-      "quote": "From 1st April 2025 the Public Sector Internal Auditing Standards will be replaced by the Global Internal Audit Standards (GIAS) in the UK Public Sector."
-    },
-    "client_and_recommendations": {
-      "source": "internal-audit-plan-2025-28.pdf",
-      "pdf_page": 5,
-      "quote": "we require a response from them as to whether the recommendations are agreed or otherwise before a report is finalised."
-    },
     "follow_up_monitoring": {
       "source": "internal-audit-plan-2025-28.pdf",
       "pdf_page": 5,
       "quote": "Monitoring reports on progress with implementation of agreed audit recommendations."
     },
-    "anti_fraud_link": {
+    "recommendations_agreed": {
+      "source": "internal-audit-plan-2025-28.pdf",
+      "pdf_page": 5,
+      "quote": "we require a response from them as to whether the recommendations are agreed or otherwise before a report is finalised."
+    },
+    "anti_fraud_plan": {
       "source": "internal-audit-plan-2025-28.pdf",
       "pdf_page": 5,
       "quote": "Good practice as stated in CIPFA’s Fighting Fraud and Corruption Locally requires an Annual Anti-Fraud Work Plan to be prepared which links to the Audit Plan."
-    },
-    "strategy_role_of_internal_audit": {
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 23,
-      "quote": "Plan audit work to take into account key risks and how effectively they are managed"
     }
   },
   "risk_themes": [
     {
       "id": "RT-01",
-      "theme": "Significant pressure on the Council’s finances",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 11,
-      "quote": "Significant pressure on the Council’s finances"
-    },
-    {
-      "id": "RT-02",
-      "theme": "High demand – social care",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 12,
-      "quote": "High demand – social care"
-    },
-    {
-      "id": "RT-03",
-      "theme": "The streamlined internal governance arrangements",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 12,
-      "quote": "d. The streamlined internal governance arrangements"
-    },
-    {
-      "id": "RT-04",
-      "theme": "Three lines model / external audit sign-off",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 10,
-      "quote": "audit has been unable to sign off our financial statements for 2021/22 and 2022/23"
-    },
-    {
-      "id": "RT-05",
       "theme": "Contracts & Partnerships",
       "source": "risk-management-strategy-2024-27.pdf",
       "pdf_page": 33,
@@ -484,96 +383,56 @@
       "procurement_relevance": "direct: names procurement contract and relationship management"
     },
     {
-      "id": "RT-06",
+      "id": "RT-02",
       "theme": "Finance",
       "source": "risk-management-strategy-2024-27.pdf",
       "pdf_page": 32,
       "quote": "Costs, long term financial sustainability/ reliance on finite or vulnerable funding streams. Financial control, fraud and corruption."
     },
     {
-      "id": "RT-07",
+      "id": "RT-03",
       "theme": "Competition & Markets",
       "source": "risk-management-strategy-2024-27.pdf",
       "pdf_page": 32,
-      "quote": "Affecting the competitiveness (cost and quality) of the service and/or ability to deliver value for money and general market effectiveness."
+      "quote": "Affecting the competitiveness (cost and quality) of the service and/or ability to deliver value for money and general market effectiveness.",
+      "procurement_relevance": "indirect: value for money and market effectiveness"
     },
     {
-      "id": "RT-08",
-      "theme": "Politics & Law",
+      "id": "RT-04",
+      "theme": "Significant pressure on the Council’s finances",
       "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 32,
-      "quote": "Following the organisation’s stated/agreed policy. Legality of operations."
+      "pdf_page": 11,
+      "quote": "b. Significant pressure on the Council’s finances"
     },
     {
-      "id": "RT-09",
-      "theme": "Technology",
+      "id": "RT-05",
+      "theme": "High demand – social care",
       "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 32,
-      "quote": "Capacity to deal with obsolescence and innovation, product reliability"
+      "pdf_page": 12,
+      "quote": "c. High demand – social care"
     },
     {
-      "id": "RT-10",
-      "theme": "People Management",
+      "id": "RT-06",
+      "theme": "The streamlined internal governance arrangements",
       "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 32,
-      "quote": "Managing changes to services that may affect staff and/or ways of working."
+      "pdf_page": 12,
+      "quote": "d. The streamlined internal governance arrangements"
     },
     {
-      "id": "RT-11",
-      "theme": "Infrastructure",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 32,
-      "quote": "Functioning of transport, communications and utilities infrastructure."
-    },
-    {
-      "id": "RT-12",
-      "theme": "Social Factors",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 32,
-      "quote": "Effects of changes in demographic, residential and social trends on ability to deliver objectives."
-    },
-    {
-      "id": "RT-13",
-      "theme": "Customer & Stakeholder – related",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 32,
-      "quote": "Satisfaction of: citizens, users, central and regional government and other stakeholders."
-    },
-    {
-      "id": "RT-14",
-      "theme": "Sustainability / Environmental",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 32,
-      "quote": "Environmental consequences arising from option"
-    },
-    {
-      "id": "RT-15",
-      "theme": "Tangible Assets",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 33,
-      "quote": "Security of land and buildings, safety of plant and equipment, control of IT hardware."
-    },
-    {
-      "id": "RT-16",
-      "theme": "Reputation",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 33,
-      "quote": "Affecting the public standing of the Council, partnerships, or individuals in it (affecting you)."
-    },
-    {
-      "id": "RT-17",
-      "theme": "Professional Judgement & Activities",
-      "source": "risk-management-strategy-2024-27.pdf",
-      "pdf_page": 33,
-      "quote": "Risks inherent in professional work such as assessing clients’ welfare"
+      "id": "RT-07",
+      "theme": "Governance, risk management and internal control frameworks",
+      "source": "internal-audit-plan-2025-28.pdf",
+      "pdf_page": 1,
+      "quote": "the effectiveness of the Council’s governance, risk management and internal control frameworks"
     }
   ],
   "scoring_method": {
     "usable": true,
-    "source": "risk-management-strategy-2024-27.pdf",
-    "pdf_page": 18,
-    "quote": "The Council has chosen to divide the rating into bands as shown on the risk matrix below",
-    "figure": "Figure 1. 5x5 Risk Matrix Assessments",
+    "description": {
+      "source": "risk-management-strategy-2024-27.pdf",
+      "pdf_page": 14,
+      "quote": "The Council evaluates its identified risks on a five-point scale on the likelihood or probability of the risk occurring (rated between rare and certain) and the impact caused should the risk occur (rated between negligible and critical)."
+    },
     "likelihood_scale": [
       {
         "score": 1,
@@ -629,8 +488,8 @@
         "compliance": "Negligible possibility of legal challenge or regulatory interest",
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 14,
-        "quote": "Less than 0.01% annual WBC budget £17.5k",
-        "compliance_cite": {
+        "quote": "1 Negligible Less than 0.01% annual WBC budget £17.5k",
+        "compliance_source": {
           "source": "risk-management-strategy-2024-27.pdf",
           "pdf_page": 14,
           "quote": "Negligible possibility of legal challenge or regulatory interest"
@@ -643,13 +502,13 @@
         "compliance": "Low possibility of legal challenge. Low possibility regulatory interest",
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 14,
-        "quote": "0.01% 0.1% of annual WBC budget £17.5k £175k",
-        "compliance_cite": {
+        "quote": "2 Minor 0.01% 0.1% of annual WBC budget £17.5k £175k",
+        "compliance_source": {
           "source": "risk-management-strategy-2024-27.pdf",
           "pdf_page": 14,
           "quote": "Low possibility of legal challenge. Low possibility regulatory interest"
         },
-        "financial_note": "financial read from the layout text; the plain-text quote omits some dashes"
+        "financial_note": "Financial band read from layout text (dashes printed); plain text, quoted, drops the dashes."
       },
       {
         "score": 3,
@@ -658,8 +517,8 @@
         "compliance": "Reasonable possibility of successful legal challenge. Reasonable possibility of regulatory interest.",
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 14,
-        "quote": "0.1% - 0.3% annual WBC budget £175k -500k",
-        "compliance_cite": {
+        "quote": "3 Medium 0.1% - 0.3% annual WBC budget £175k -500k",
+        "compliance_source": {
           "source": "risk-management-strategy-2024-27.pdf",
           "pdf_page": 14,
           "quote": "Reasonable possibility of successful legal challenge. Reasonable possibility of regulatory interest."
@@ -672,8 +531,8 @@
         "compliance": "High possibility of legal challenge. High possibility of regulatory intervention.",
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 14,
-        "quote": "0.25% - 1% annual WBC budget £500k £2M",
-        "compliance_cite": {
+        "quote": "4 Major 0.25% - 1% annual WBC budget £500k £2M",
+        "compliance_source": {
           "source": "risk-management-strategy-2024-27.pdf",
           "pdf_page": 14,
           "quote": "High possibility of legal challenge. High possibility of regulatory intervention."
@@ -686,8 +545,8 @@
         "compliance": "Probable legal challenge with penalties. Probable regulatory intervention.",
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 14,
-        "quote": "> 1% annual WBC budget >£2m",
-        "compliance_cite": {
+        "quote": "5 Critical > 1% annual WBC budget >£2m",
+        "compliance_source": {
           "source": "risk-management-strategy-2024-27.pdf",
           "pdf_page": 14,
           "quote": "Probable legal challenge with penalties. Probable regulatory intervention."
@@ -695,7 +554,8 @@
       }
     ],
     "combination": {
-      "method": "Scores and labels as printed in Figure 1; every printed score equals likelihood x impact as printed (no recalculation recorded).",
+      "method": "Read from Figure 1 as printed; every printed score equals likelihood x impact on the axis labels.",
+      "matrix_note": "Rows rebuilt from layout text (top row impact 5 Critical, bottom row impact 1 Negligible; columns likelihood 1 Rare to 5 Certain). Each row quote is the label line then the score line in plain text.",
       "matrix_cells": [
         {
           "impact": 1,
@@ -719,7 +579,10 @@
             "Low",
             "Moderate",
             "Moderate"
-          ]
+          ],
+          "source": "risk-management-strategy-2024-27.pdf",
+          "pdf_page": 18,
+          "quote": "Low Low Low Moderate Moderate 1 2 3 4 5"
         },
         {
           "impact": 2,
@@ -743,7 +606,10 @@
             "Moderate",
             "High",
             "High"
-          ]
+          ],
+          "source": "risk-management-strategy-2024-27.pdf",
+          "pdf_page": 18,
+          "quote": "Low Moderate Moderate High High 2 4 6 8 10"
         },
         {
           "impact": 3,
@@ -767,7 +633,10 @@
             "High",
             "High",
             "Extreme"
-          ]
+          ],
+          "source": "risk-management-strategy-2024-27.pdf",
+          "pdf_page": 18,
+          "quote": "Low Moderate High High Extreme 3 6 9 12 15"
         },
         {
           "impact": 4,
@@ -791,7 +660,10 @@
             "High",
             "Extreme",
             "Extreme"
-          ]
+          ],
+          "source": "risk-management-strategy-2024-27.pdf",
+          "pdf_page": 18,
+          "quote": "Moderate High High Extreme Extreme 4 8 12 16 20"
         },
         {
           "impact": 5,
@@ -815,19 +687,16 @@
             "Extreme",
             "Extreme",
             "Extreme"
-          ]
+          ],
+          "source": "risk-management-strategy-2024-27.pdf",
+          "pdf_page": 18,
+          "quote": "Moderate High Extreme Extreme Extreme 5 10 15 20 25"
         }
-      ],
-      "row_cite": {
-        "source": "risk-management-strategy-2024-27.pdf",
-        "pdf_page": 18,
-        "quote": "Moderate High Extreme Extreme Extreme"
-      }
+      ]
     },
     "bands": [
       {
-        "level": "Extreme",
-        "rag": "Red",
+        "level": "Extreme (Red)",
         "score_low": 15,
         "score_high": 25,
         "score_text": "15 -25",
@@ -835,11 +704,10 @@
         "response": "Allocate to Executive Director to oversee and Service Director implement agreed actions.",
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 19,
-        "quote": "Add to Corporate Risk Register and mitigation action."
+        "quote": "15 -25 Add to Corporate Risk Register and mitigation action."
       },
       {
-        "level": "Medium - High",
-        "rag": "Amber",
+        "level": "Medium - High (Amber)",
         "score_low": 8,
         "score_high": 12,
         "score_text": "8-12",
@@ -847,11 +715,10 @@
         "response": "Allocate to Service Director to put in place Controls Assurance.",
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 19,
-        "quote": "Seek assurance that identified controls are effective"
+        "quote": "8-12 Seek assurance that identified controls are effective"
       },
       {
         "level": "Moderate",
-        "rag": null,
         "score_low": 4,
         "score_high": 6,
         "score_text": "4-6",
@@ -862,8 +729,7 @@
         "quote": "4-6 None Monitor risk"
       },
       {
-        "level": "Low",
-        "rag": "Green",
+        "level": "Low (Green)",
         "score_low": null,
         "score_high": 3,
         "score_text": "Up to 3",
@@ -874,51 +740,55 @@
         "quote": "Up to 3 None Consider at next annual review"
       }
     ],
-    "bands_note": "Bands are filled from Table 4 (p.19). The matrix labels in Figure 1 (p.18) use 'High' where Table 4 prints 'Medium - High (Amber)', and Figure 4 (p.21) states a Corporate Risk Register inclusion score that differs from Table 4's escalation band; both readings are recorded as discrepancies D-01 and D-02 and not resolved.",
+    "bands_note": "Bands filled from Table 4 (p.19). The matrix shading (Figure 1, p.18) agrees with Table 4 on every cell's band boundaries but names the 8-12 band High where Table 4 says Medium - High (D-01); Figure 4 states a different Corporate Risk Register threshold (D-02). Recorded, not resolved.",
     "corporate_register_threshold": {
       "score": 9,
-      "rule": "Figure 4 (Risk Escalation): the Corporate Risk Register includes risks that score 9 or above. Table 4 separately prints 'Add to Corporate Risk Register' against the Extreme band 15-25 (see D-01).",
+      "rule": "Figure 4 (Risk Escalation): the Corporate Risk Register (CRR), owned by Corporate Board, includes risks that score 9 or above.",
+      "note": "Table 4 (p.19) instead ties 'Add to Corporate Risk Register' to the Extreme band 15 -25; recorded as D-02, not resolved.",
       "source": "risk-management-strategy-2024-27.pdf",
       "pdf_page": 21,
-      "quote": "Score 9 or above"
-    }
+      "quote": "Includes risks that: • Score 9 or above"
+    },
+    "source": "risk-management-strategy-2024-27.pdf",
+    "pdf_page": 18,
+    "quote": "Figure 1. 5x5 Risk Matrix Assessments"
   },
   "discrepancies": [
     {
       "id": "D-01",
-      "description": "Corporate Risk Register threshold: Figure 4 includes risks scoring 9 or above, while Table 4 attaches 'Add to Corporate Risk Register' to the Extreme band 15-25. Recorded, not resolved.",
+      "description": "The amber band is labelled High in the Figure 1 matrix but Medium - High in Table 4.",
       "side_a": {
         "source": "risk-management-strategy-2024-27.pdf",
-        "pdf_page": 21,
-        "quote": "Score 9 or above"
+        "pdf_page": 18,
+        "quote": "Moderate High High Extreme Extreme 4 8 12 16 20"
       },
       "side_b": {
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 19,
-        "quote": "Add to Corporate Risk Register and mitigation action."
+        "quote": "Risk Level (RAG) Extreme (Red) Medium High"
       }
     },
     {
       "id": "D-02",
-      "description": "Band naming: Figure 1 labels cells 'High', while Table 4 names the 8-12 level 'Medium - High (Amber)' (plain text reads 'Medium High'). Recorded, not resolved.",
+      "description": "Corporate Risk Register entry threshold: Figure 4 says risks scoring 9 or above; Table 4 ties adding to the Corporate Risk Register to the Extreme level (15 -25).",
       "side_a": {
         "source": "risk-management-strategy-2024-27.pdf",
-        "pdf_page": 18,
-        "quote": "Moderate High High Extreme Extreme"
+        "pdf_page": 21,
+        "quote": "Includes risks that: • Score 9 or above"
       },
       "side_b": {
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 19,
-        "quote": "Extreme (Red) Medium High"
+        "quote": "15 -25 Add to Corporate Risk Register and mitigation action."
       }
     },
     {
       "id": "D-03",
-      "description": "Impact score for Medium: paragraph 4.3 prints 'Medium (2)', while Table 1 prints Medium as 3.",
+      "description": "Paragraph 4.3 gives Medium impact the number 2; Table 1 prints Medium as 3.",
       "side_a": {
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 14,
-        "quote": "Negligible (1), Minor (2), Medium (2), Major (4), or Critical impact(5)"
+        "quote": "whether a risk would have a Negligible (1), Minor (2), Medium (2), Major (4), or Critical impact(5):"
       },
       "side_b": {
         "source": "risk-management-strategy-2024-27.pdf",
@@ -928,7 +798,7 @@
     },
     {
       "id": "D-04",
-      "description": "Financial impact bands overlap: Major is printed as 0.25% - 1% and Medium as 0.1% - 0.3% of annual budget.",
+      "description": "Table 1 financial bands overlap: Major starts at 0.25% of budget while Medium runs to 0.3%.",
       "side_a": {
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 14,
@@ -937,12 +807,12 @@
       "side_b": {
         "source": "risk-management-strategy-2024-27.pdf",
         "pdf_page": 14,
-        "quote": "0.1% - 0.3% annual WBC budget £175k -500k"
+        "quote": "3 Medium 0.1% - 0.3% annual WBC budget £175k -500k"
       }
     },
     {
       "id": "D-05",
-      "description": "Audit resource statement: paragraph 4.7 says resource is sufficient for the planned programme; paragraph 5.8 says it is approximately in line with the planned days.",
+      "description": "The plan describes resource against the three-year programme as sufficient in the executive summary and as approximately in line in the supporting information.",
       "side_a": {
         "source": "internal-audit-plan-2025-28.pdf",
         "pdf_page": 3,

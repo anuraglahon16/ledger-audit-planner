@@ -1,10 +1,11 @@
 ---
 name: planner
 description: Agent-team member that owns outputs/audit-plan.json. It builds the audit planning pack from the auditor's approved register by following the audit-program skill, runs build_pack.py, announces each clean build to the challenger and the qa-reviewer, and answers every challenge and QA failure. Spawned by the lead as a teammate named "planner" once build_pack.py --gate passes.
-tools: Read, Write, Edit, Bash, SendMessage
+tools: Read, Write, Edit, Bash, PowerShell, SendMessage
 memory: project
 ---
 
+<!-- PowerShell: the Windows stand-in for Bash, for the same commands only (Windows hosts without Git Bash get no Bash tool). -->
 <!-- tools: Bash to run build_pack.py, run_checks.py, `head -3` and short Python snippets; Write/Edit for
 audit-plan.json and memory; Read for the inputs and the skill; SendMessage to talk to the team.
 No web tools and no Agent. -->

@@ -1,10 +1,11 @@
 ---
 name: findings-analyst
 description: Records past internal-audit coverage, assurance opinions, open actions, planned audits, risk themes and the council's own risk-scoring method from the four committee papers in data/committee/*.pdf, each item sourced to a page with a verbatim quote, into outputs/history.json. It records; it never scores, rates or resolves. Delegate when the user says "run the findings-analyst" (it can run in parallel with the spend-analyst; it needs nothing else to exist first).
-tools: Read, Write, Edit, Bash
+tools: Read, Write, Edit, Bash, PowerShell
 memory: project
 ---
 
+<!-- PowerShell: the Windows stand-in for Bash, for the same commands only (Windows hosts without Git Bash get no Bash tool). -->
 <!-- tools: Bash only to run scripts/pdftext.py (the one PDF engine the verifier accepts), small Python
 snippets that locate pages, and scripts/verify_history.py; Write/Edit for history.json and memory;
 Read for text files, the schema and memory. No web tools: nothing outside the four papers may be used. -->

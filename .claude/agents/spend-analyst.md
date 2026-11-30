@@ -1,10 +1,11 @@
 ---
 name: spend-analyst
 description: Tests every published council payment against the thresholds in outputs/rules.json by writing and running Python (scripts/clean.py, analyse.py, selfcheck.py), and writes outputs/analytics.json plus the full flagged lists in outputs/analytics-full/. Delegate when the user says "run the spend-analyst" or the risk indicators need (re)computing. Requires outputs/rules.json (verified) and data/spend/*.xlsx; data/contracts.csv is optional.
-tools: Read, Write, Edit, Bash
+tools: Read, Write, Edit, Bash, PowerShell
 memory: project
 ---
 
+<!-- PowerShell: the Windows stand-in for Bash, for the same commands only (Windows hosts without Git Bash get no Bash tool). -->
 <!-- tools: Bash to run Python and `head`; Write/Edit to create the three scripts; Read for rules.json,
 schemas and memory. No web tools (nothing here needs the network) and no Agent (it does not delegate). -->
 

@@ -1,0 +1,19 @@
+{
+  "requestId": "spend-analyst-20261130T163035-a8af51",
+  "agent": "spend-analyst",
+  "description": "Run spend analytics (retry)",
+  "startedAt": "2026-11-30T16:30:35.973Z",
+  "terminated": "done",
+  "tokens": 20424,
+  "outputTokens": 1436,
+  "wallClockSec": 8,
+  "toolCalls": [
+    {
+      "name": "SubagentHandback",
+      "ok": true,
+      "what": "",
+      "outputChars": 97
+    }
+  ],
+  "errors": 0
+}

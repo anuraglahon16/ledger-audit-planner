@@ -16,5 +16,22 @@ metadata:
 - Challenger rightly rejected: exclusions applied only within a risk while the memo claimed "each payment examined once" (chain exclude_drawn_in across risks in file order); a control restating a rule's duty beyond its text (cite the rule only for the element it actually covers; say "the Rules name no owner" when true); a pass condition of "record exists" (state the required count/notice); waiver pass conditions with no check that the waiver itself is valid; split windows dominated by one supplier (use distinct_by supplier_norm).
 - Placeholders resolve only against analytics.json. Pack counts (tests, transactions) cannot be placeholders in the memo, so never type them by hand.
 
+- Rule IDs are renumbered whenever rules.json is re-extracted. Never reuse an old audit-plan.json's cites: re-map every control/test cite from the current rules.json (clause + required_action) and recompute rules_not_tested.
+- A small, high-band window population (Key Decision band) shares suppliers with the largest split windows; if its risk comes after the split-purchase risk, supplier-level exclusion empties it. Put that risk first in file order and let the split test examine those windows "with no further payments pulled".
+- Supplier exclusion can shrink a later rows test to a couple of items; add a "no further payments pulled" sentence covering the excluded suppliers' payments so the population is still tested.
+- Placement-tagged sources: case notes hold personal data; say "under the council's data protection arrangements, no personal details in working papers" in the step.
+
+- The builder supports `where_not_match` {column: regex, case-insensitive}; use it on `supplier_names` to drop other-council payees the inter-authority filter missed (abbreviated forms). Keep the regex narrow: broad words match non-authorities.
+- Supplier-level exclusion can hide the largest duplicate candidate groups. Dropping cross-risk exclusion on one test is fine only after a snippet over samples/*.csv shows 0 duplicated row_id; then state the exception in the memo's "vouched once" sentence.
+- Challenger rightly asked for: pass conditions that require every condition the rule quote names (for example, the recommendation and the Call-In/Forward Plan for a Key Decision); naming the exact earlier test IDs whenever a step says "suppliers an earlier test drew"; and for keyword-tagged placements, a first step confirming that the service is one of the exempt services, with a fallback to the App B route.
+- A rule cited only by a rating counts for coverage, but the challenger may still ask for it to be tested if the rating's impact rests on it.
+
+- Windows/PowerShell: never put `$` paths inside `python -c "..."`. Escaping with a backslash leaves a literal `\$` in the JSON (the builder then fails with "metric path not found"). Write a script to the scratchpad and run that instead.
+- The builder's Scope table copies the auditor's gate comments verbatim. If the auditor typed a figure there, check_numbers fails on the memo, and nothing in audit-plan.json can fix it. Tell QA it is an input issue (auditor-comments.md). Never paraphrase or patch it.
+- When the auditor amends a risk to add a separate sample (another tag), add it as a new later test in the same risk with the full exclude_drawn_in chain, then add the new test ID to every later test's exclude list and its "already drew" step text.
+- Changing an earlier recipe (for example adding distinct_by) shifts which suppliers later tests exclude. Write every "no further payments pulled" step to cover suppliers drawn in ANY earlier test (list them all), not just the one that happened to overlap at the time. The challenger rightly caught a narrow one.
+- Waiver pass conditions: record which clause granted the waiver (the Executive Director/Chief Executive exception clause vs the Monitoring Officer/S151 clause). The Rules conflict here, so a waiver under the first is a point for the auditor, not an automatic pass or fail.
+- In a new team run, a teammate's name can resolve to a new agent ref. Re-send with the ref the error shows.
+
 **Why:** these cost a rebuild cycle on a past run.
 **How to apply:** check each before the first build_pack run.

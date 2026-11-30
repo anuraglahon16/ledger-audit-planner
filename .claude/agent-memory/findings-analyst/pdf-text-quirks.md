@@ -21,5 +21,11 @@ metadata:
 - Table 4 level name prints differently in plain vs layout (a dash is lost); quote a contiguous run around it.
 - Figure 1 matrix: in plain text each row is labels then scores in order, top row = highest impact. Rebuild from layout
   and cross-check with the axis labels at the bottom/left.
+- Matrix rows: copy each row's labels straight from its own layout line; it is easy to carry the row below's labels
+  across by eye. Quote each row as "<5 labels> <5 scores>" from plain text, which makes the builder catch a misread.
+- Builder pattern that works: a helper S(src, page, quote) that normalises like the verifier (glyphs, bullets/dashes,
+  whitespace) and asserts the quote is on the given page before writing, so failures show before the verifier runs.
+- Follow-up tables: in plain text a short title can come after its opinion cells; quote "opinions ... title" as one run.
+- Before writing a discrepancy, confirm both sides against the layout text; a misread cell makes a false discrepancy.
 - Writing all quotes in one Python builder and running the verifier passed first time when every quote was copied as a
   single contiguous plain-text run joined with single spaces.
