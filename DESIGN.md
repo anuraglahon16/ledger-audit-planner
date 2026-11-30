@@ -21,8 +21,14 @@ Each agent has a specific responsibility and owns its respective output files.
 - The risk assessor combines the evidence and produces risk-ratings.json but cannot approve its own risk assessments.
 - The planner owns audit-plan.json and cannot independently change the approved audit scope.
 - The challenger owns challenges.md and reviews structured summaries without executing shell commands.
-- The QA reviewer runs deterministic checks and maintains review.md but cannot modify the audit plan.
+- The QA reviewer runs deterministic checks and maintains review.md. It is prohibited from modifying the audit plan by its brief and the file-ownership rules (checked from the transcripts), not by its tool permissions, which include Write and Edit.
 - The human auditor controls risk approval and final sign-off.
+
+Agent tool lists (`tools:` in `.claude/agents/`):
+
+- spend-analyst, findings-analyst, risk-assessor: Read, Write, Edit, Bash, PowerShell
+- planner, qa-reviewer: Read, Write, Edit, Bash, PowerShell, SendMessage
+- challenger: Read, Write, SendMessage (no command tool)
 
 During implementation, I encountered an operating-system compatibility issue because the analytical agents were configured with Bash but were running on Windows. Adding PowerShell to the relevant agent tool lists resolved the issue.
 
@@ -42,7 +48,7 @@ When an input is missing, malformed or fails validation, the workflow stops or r
 
 ## State
 
-The original procurement documents and payment records are read-only source evidence. Structured analytical outputs are stored in outputs/, with each agent responsible for its own files.
+The original procurement documents and payment records are treated as read-only source evidence through the project instructions and the integrity checks (`eval/integrity.json`), not through operating-system write restrictions. Structured analytical outputs are stored in outputs/, with each agent responsible for its own files.
 
 The auditor's decisions are authoritative for determining the approved audit scope. The risk register and audit planning documents are derived outputs that can be regenerated from their structured inputs.
 
@@ -67,4 +73,7 @@ Agent memory stores operational lessons, such as PDF extraction issues, but is n
 
 4. Restricted challenger permissions:
    Preventing the challenger from executing commands strengthens separation of duties, but limits its ability to independently verify analytical claims. I am unsure whether this restriction is too strict. A controlled, read-only analytical query tool could potentially improve verification without giving the challenger unrestricted execution access.
+
+5. Deployment configuration exception (`vercel.json`):
+   The provided `vercel.json` is a protected file (hashed in `eval/integrity.json`). Vercel rejected it on both an API deployment and the Git-triggered deployment of commit e0381eb, with `400 invalid_header: Header at index 0 has invalid source pattern "/(evals/report.json|data/(.*))"`; no deployment was created. Commit f666d84 split that one header rule into two rules with the same headers (`/evals/report.json` and `/data/(.*)`), after which the production deployment built and `eval/grade_url.py` reported every re-derivable number reproduced. Build command, output directory and cleanUrls are unchanged. This modifies a provided file, so the integrity check will flag it; course staff approval is pending.
 

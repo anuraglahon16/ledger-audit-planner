@@ -6,13 +6,13 @@ The findings analyst ran for 199 seconds, completed 27 tool calls and encountere
 
 The agent extracted text from four committee PDF documents using PowerShell and Python. It examined historical audit findings, reviewed the council's risk scoring methodology and created build_history.py to generate history.json.
 
-At tool call 19, the verification script rejected an incorrect quotation from the risk matrix on page 18. The agent attempted to correct the extraction, but verification failed again at tool call 22.
+At tool call 19, the quote check inside the agent's own build_history.py rejected an incorrect quotation from the risk matrix on page 18 ("Low Moderate High High High 3 6 9 12 15" not found on p18). The agent attempted to correct the extraction, but the same build_history.py check failed again at tool call 22.
 
-The agent investigated the failure, corrected the extraction and removed the unsupported discrepancy. At tool call 24, verify_history.py returned ALL CHECKS PASSED.
+The agent investigated the failure, corrected the extraction and removed the unsupported discrepancy. At tool call 24, build_history.py wrote history.json and verify_history.py, run for the first time, returned ALL CHECKS PASSED.
 
 ### What went right
 
-The deterministic verifier prevented an incorrect quotation from becoming part of the audit evidence. Instead of ignoring the error, the agent identified the problem, corrected its output and repeated the verification until it passed.
+The deterministic pre-check inside build_history.py prevented an incorrect quotation from becoming part of the audit evidence; verify_history.py, the second line of defence, then passed on its first execution. Instead of ignoring the error, the agent identified the problem, corrected its output and repeated the verification until it passed.
 
 ### What changed
 
@@ -26,7 +26,7 @@ The memory update preserved lessons about PDF extraction for future executions.
 
 This trajectory demonstrates that an agent can encounter errors and still successfully complete its task. Deterministic validation provides reliable feedback and enables agents to recover from mistakes without requiring constant human intervention.
 
-It also demonstrates the importance of verifying extracted information against original source documents. Without the verifier, the incorrect risk matrix quotation could have propagated into the risk register and affected downstream audit planning.
+It also demonstrates the importance of verifying extracted information against original source documents. Without the pre-check in build_history.py (with verify_history.py as the second line of defence), the incorrect risk matrix quotation could have propagated into the risk register and affected downstream audit planning.
 
 Agent memory is useful for retaining operational lessons, but it should never replace verified source evidence.
 

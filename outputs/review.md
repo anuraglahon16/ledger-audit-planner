@@ -35,4 +35,4 @@ READY FOR SIGN-OFF
 Signed off by: Anurag Lahon
 Date: 2026-11-30
 Decision (sign off / return to the team): sign off
-Comment:
+Comment: I accept the revised audit planning pack v4 after reviewing the QA results and the resolution of all six challenges. I agree with the expanded agency-staff testing under R-03 and retaining R-08 outside the standalone audit scope. Individual waivers will be checked where relied upon, but the completeness of the waiver register remains untested. Waivers granted under clause 7.2.2 must be flagged for clarification because of the conflict with clause 7.3. I accept the Figure 4 threshold for conservative risk planning pending clarification from the council. Tests requiring unknown statutory thresholds must remain deferred until sourced values are available. A missing contract notice is an indicator requiring investigation, not proof of non-compliance. I approve the pack as an audit plan, not as a completed audit or confirmation of procurement compliance.
